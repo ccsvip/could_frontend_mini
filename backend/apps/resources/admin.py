@@ -4,6 +4,7 @@ from django.utils.html import format_html
 from .models import (
     CommandGroup,
     ControlCommand,
+    MinioConfig,
     ModelAsset,
     Resource,
     ScrollingText,
@@ -161,3 +162,44 @@ class VoiceToneAdmin(admin.ModelAdmin):
     @admin.display(boolean=True, description='是否已上传音频')
     def has_audio_display(self, obj: VoiceTone) -> bool:
         return obj.has_audio
+
+
+@admin.register(MinioConfig)
+class MinioConfigAdmin(admin.ModelAdmin):
+    """MinIO 配置单例管理。
+
+    - 列表只展示当前唯一一条记录
+    - 不允许新增第二条
+    - 不允许删除（避免运行时丢配置）
+    """
+
+    list_display = ('endpoint', 'bucket_name', 'is_active', 'video_max_size_mb', 'updated_at')
+    fieldsets = (
+        ('连接信息', {
+            'fields': ('endpoint', 'secure', 'region', 'access_key', 'secret_key'),
+            'description': '所有字段留空都会回退到 backend/.env 的同名 MINIO_* 变量。',
+        }),
+        ('Bucket / 访问', {
+            'fields': ('bucket_name', 'public_base_url', 'is_active'),
+        }),
+        ('上传约束', {
+            'fields': ('video_max_size_mb',),
+        }),
+        ('元信息', {
+            'fields': ('updated_at',),
+        }),
+    )
+    readonly_fields = ('updated_at',)
+
+    def has_add_permission(self, request):  # 单例：已存在则不能再新增
+        return not MinioConfig.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):  # 直接进入唯一一条记录的编辑页
+        from django.shortcuts import redirect
+        from django.urls import reverse
+
+        instance = MinioConfig.load()
+        return redirect(reverse('admin:resources_minioconfig_change', args=[instance.pk]))

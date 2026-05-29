@@ -14,6 +14,8 @@ from .views import (
     ScrollingTextViewSet,
     TaskCommandViewSet,
     VideoResourceViewSet,
+    VideoUploadConfigView,
+    VideoUploadPresignView,
     VoiceToneViewSet,
 )
 
@@ -33,5 +35,7 @@ urlpatterns = [
     path('commands/data/', CommandDataLookupView.as_view(), name='command-data-lookup'),
     path('commands/export/enabled-groups/', CommandExportEnabledGroupsView.as_view(), name='command-export-enabled-groups'),
     path('commands/export/commands/', CommandExportCommandsView.as_view(), name='command-export-commands'),
+    path('resources/videos/upload-config/', VideoUploadConfigView.as_view(), name='video-upload-config'),
+    path('resources/videos/presign/', VideoUploadPresignView.as_view(), name='video-upload-presign'),
     *router.urls,
 ]

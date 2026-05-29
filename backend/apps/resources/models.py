@@ -29,6 +29,7 @@ class Resource(models.Model):
     )
     file = models.FileField('资源文件', upload_to='resources/%Y/%m/%d', blank=True, null=True)
     cloud_url = models.URLField('云端URL地址', max_length=2048, blank=True, default='')
+    object_key = models.CharField('MinIO 对象键', max_length=512, blank=True, default='')
     description = models.CharField('资源说明', max_length=255, blank=True, default='')
     created_at = models.DateTimeField('创建时间', auto_now_add=True)
     updated_at = models.DateTimeField('更新时间', auto_now=True)
@@ -345,6 +346,78 @@ class TaskCommandStep(models.Model):
 
     def __str__(self) -> str:
         return f'{self.task_command.command_code} #{self.order} {self.task_type}'
+
+
+class MinioConfig(models.Model):
+    """MinIO 配置单例。
+
+    所有字段都是 *覆盖项*：留空则回退到 backend/.env 中的同名 MINIO_* 变量。
+    管理员通过 Django admin 修改即时生效，重启服务也不会丢。
+    """
+
+    endpoint = models.CharField(
+        'Endpoint（host:port，不带协议）',
+        max_length=255,
+        blank=True,
+        default='',
+        help_text='例如 minio.example.com:9000；留空则使用 backend/.env 的 MINIO_ENDPOINT',
+    )
+    access_key = models.CharField('Access Key', max_length=255, blank=True, default='')
+    secret_key = models.CharField('Secret Key', max_length=255, blank=True, default='')
+    bucket_name = models.CharField(
+        'Bucket 名称',
+        max_length=255,
+        blank=True,
+        default='',
+        help_text='视频上传的目标桶；留空则使用 backend/.env 的 MINIO_BUCKET_NAME',
+    )
+    secure = models.BooleanField('使用 HTTPS', default=False, help_text='HTTPS 访问 MinIO 时勾选')
+    region = models.CharField(
+        '区域',
+        max_length=64,
+        blank=True,
+        default='',
+        help_text='可选；不填则后端默认使用 us-east-1',
+    )
+    public_base_url = models.URLField(
+        '对外访问基址',
+        max_length=512,
+        blank=True,
+        default='',
+        help_text='上传完成后拼接成可播放 URL 的基址，例如 https://cdn.example.com/<bucket>。留空则使用 endpoint 自动拼接。',
+    )
+    video_max_size_mb = models.PositiveIntegerField(
+        '视频上传大小上限（MB）',
+        default=1024,
+        help_text='默认 1024MB（即 1GB）。前端在选择文件时会先按这个值预校验，后端签名时也会再次校验。',
+    )
+    is_active = models.BooleanField(
+        '启用视频直传',
+        default=True,
+        help_text='关闭后视频上传将不再走对象存储直传（只允许填写云端 URL）。',
+    )
+    updated_at = models.DateTimeField('更新时间', auto_now=True)
+
+    class Meta:
+        verbose_name = 'MinIO 配置'
+        verbose_name_plural = 'MinIO 配置'
+
+    def __str__(self) -> str:
+        return f'MinIO 配置（bucket={self.bucket_name or "未设置"}）'
+
+    def save(self, *args, **kwargs):
+        # 强制单例：始终把主键固定为 1。
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):  # noqa: D401 - keep singleton
+        # 不允许删除单例；调用时静默忽略，等价于"重置为空配置"。
+        return None
+
+    @classmethod
+    def load(cls) -> 'MinioConfig':
+        instance, _ = cls.objects.get_or_create(pk=1)
+        return instance
 
 
 from .point_models import Point  # noqa: E402,F401

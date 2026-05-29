@@ -35,6 +35,7 @@ class ResourceSerializer(serializers.ModelSerializer):
     resourceTypeLabel = serializers.CharField(source='get_resource_type_display', read_only=True)
     hasFile = serializers.BooleanField(source='has_file', read_only=True)
     cloudUrl = serializers.CharField(source='cloud_url', required=False, allow_blank=True, default='')
+    objectKey = serializers.CharField(source='object_key', required=False, allow_blank=True, default='')
     clearFile = serializers.BooleanField(write_only=True, required=False, default=False)
 
     class Meta:
@@ -49,6 +50,7 @@ class ResourceSerializer(serializers.ModelSerializer):
             'description',
             'file',
             'cloudUrl',
+            'objectKey',
             'fileUrl',
             'fileName',
             'fileSize',
@@ -70,12 +72,28 @@ class ResourceSerializer(serializers.ModelSerializer):
         )
 
     def get_fileUrl(self, obj: Resource) -> str:
+        # 优先级：
+        # 1. object_key（MinIO 上传的对象）→ 基于当前 MinIO 配置实时拼 URL。
+        #    这样换 endpoint / 走 CDN / 切 HTTPS 时，只要在 admin 改一处，所有视频
+        #    URL 自动跟着变，DB 里不存任何绝对地址。
+        # 2. cloud_url（用户手填的外部 URL）→ 原样返回。
+        # 3. 本地 file → 走 Django MEDIA。
+        if obj.object_key:
+            from .services.minio_client import build_public_object_url
+
+            url = build_public_object_url(obj.object_key)
+            if url:
+                return url
+        if obj.cloud_url:
+            return obj.cloud_url
         return build_absolute_file_url(self.context.get('request'), obj.file)
 
     def get_fileName(self, obj: Resource) -> str:
-        if not obj.file:
-            return ''
-        return Path(obj.file.name).name
+        if obj.file:
+            return Path(obj.file.name).name
+        if obj.object_key:
+            return Path(obj.object_key).name
+        return ''
 
     def get_fileSize(self, obj: Resource) -> int | None:
         if not obj.file:
@@ -92,7 +110,7 @@ class ResourceSerializer(serializers.ModelSerializer):
         if resource_type == Resource.TYPE_VIDEO:
             # 视频资源允许仅填写云端 URL，不再强制要求本地文件。
             if clear_file:
-                raise serializers.ValidationError({'clearFile': '瑙嗛璧勬簮涓嶆敮鎸佹竻绌烘枃浠讹紝璇风洿鎺ュ垹闄ゆ垨閲嶆柊涓婁紶'})
+                raise serializers.ValidationError({'clearFile': '视频资源不支持清空文件，请直接删除或重新上传'})
 
         attrs['resource_type'] = resource_type
         attrs['_clear_file'] = clear_file
@@ -104,6 +122,18 @@ class ResourceSerializer(serializers.ModelSerializer):
 
     def update(self, instance: Resource, validated_data):
         clear_file = validated_data.pop('_clear_file', False)
+        # 视频替换 objectKey 时，先清掉旧 MinIO 对象，避免存储残留。
+        new_object_key = validated_data.get('object_key')
+        if (
+            instance.resource_type == Resource.TYPE_VIDEO
+            and new_object_key is not None
+            and instance.object_key
+            and new_object_key != instance.object_key
+        ):
+            from .services.minio_client import delete_object
+
+            delete_object(instance.object_key)
+
         if clear_file:
             if instance.file:
                 instance.file.delete(save=False)

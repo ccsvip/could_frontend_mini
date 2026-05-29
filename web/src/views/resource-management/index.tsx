@@ -8,6 +8,7 @@ import {
   UploadOutlined,
 } from '@ant-design/icons';
 import {
+  Alert,
   Button,
   Card,
   Empty,
@@ -17,11 +18,13 @@ import {
   Modal,
   Pagination,
   Popconfirm,
+  Progress,
   Select,
   Space,
   Tag,
   Typography,
   Upload,
+  message,
 } from 'antd';
 import type { UploadFile } from 'antd/es/upload/interface';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -32,12 +35,16 @@ import {
   deleteVideoResource,
   fetchImageResources,
   fetchVideoResources,
+  fetchVideoUploadConfig,
+  presignVideoUpload,
   updateImageResource,
   updateVideoResource,
+  uploadFileToPresignedUrl,
   type ResourceCategory,
   type ResourceListQuery,
   type ResourceRecord,
   type ResourceType,
+  type VideoUploadConfig,
 } from '../../api/modules/resources';
 import { useAuthStore } from '../../store/auth';
 
@@ -234,6 +241,12 @@ const captureVideoThumbnail = (sourceUrl: string) => new Promise<string | null>(
   videoElement.preload = 'auto';
   videoElement.muted = true;
   videoElement.playsInline = true;
+  // 必须设 crossOrigin='anonymous' —— 否则跨域视频（含我们自己的 MinIO，
+  // 因为 MinIO 通常跟前端不同源）抓首帧时 canvas 会被 tainted，
+  // toDataURL 抛 SecurityError，全部缩略图都没了。
+  // 副作用：访问没配 CORS 的第三方 URL（如 media.w3.org）时浏览器会在
+  // 控制台打印 CORS 报错。无法从前端消除，但只是日志，不影响视频播放与列表展示，
+  // captureVideoThumbnail 的 try/catch 会优雅回落到占位图。
   videoElement.crossOrigin = 'anonymous';
   videoElement.addEventListener('loadedmetadata', handleLoadedMetadata);
   videoElement.addEventListener('loadeddata', handleFrameReady);
@@ -492,6 +505,18 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<ResourceFormValues>();
 
+  // 视频 MinIO 直传相关状态
+  const [videoUploadConfig, setVideoUploadConfig] = useState<VideoUploadConfig | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<{
+    visible: boolean;
+    percent: number;
+    loaded: number;
+    total: number;
+    status: 'active' | 'success' | 'exception';
+    message: string;
+  }>({ visible: false, percent: 0, loaded: 0, total: 0, status: 'active', message: '' });
+  const uploadAbortRef = useRef<AbortController | null>(null);
+
   const query = useMemo<ResourceListQuery>(() => ({ page, category, keyword }), [page, category, keyword]);
 
   const loadData = useCallback(async (nextQuery: ResourceListQuery = query) => {
@@ -550,16 +575,142 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
     }
   };
 
+  // 仅在视频页加载时拉一次 MinIO 上传配置（大小上限等），用于即时预校验。
+  useEffect(() => {
+    if (resourceType !== 'video') {
+      return;
+    }
+    let cancelled = false;
+    void fetchVideoUploadConfig()
+      .then((cfg) => {
+        if (!cancelled) {
+          setVideoUploadConfig(cfg);
+        }
+      })
+      .catch(() => {
+        // 静默失败：管理员可能尚未填好 MinIO 配置，不影响仅填云端 URL 的旧路径。
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [resourceType]);
+
+  const resetUploadProgress = () => {
+    setUploadProgress({ visible: false, percent: 0, loaded: 0, total: 0, status: 'active', message: '' });
+  };
+
+  const handleCancelUpload = () => {
+    uploadAbortRef.current?.abort();
+    uploadAbortRef.current = null;
+  };
+
+  /**
+   * 视频走 MinIO 直传：
+   * 1. 前端拿 presign URL
+   * 2. axios.put(file) 到 MinIO，带进度回调
+   * 3. 仅返回 objectKey 给调用方落库；播放 URL 由后端实时拼，DB 里不存绝对地址。
+   * 边界：
+   * - 选择文件时按 videoUploadConfig.maxSizeBytes 预校验
+   * - 用户取消上传：abort + 清进度
+   */
+  const uploadVideoToMinio = async (
+    file: File,
+  ): Promise<{ objectKey: string } | null> => {
+    if (videoUploadConfig && !videoUploadConfig.enabled) {
+      message.error('视频上传暂不可用，请稍后再试');
+      return null;
+    }
+    const maxBytes = videoUploadConfig?.maxSizeBytes;
+    if (maxBytes && file.size > maxBytes) {
+      const maxMb = Math.round(maxBytes / 1024 / 1024);
+      message.error(`视频大小超过限制（最大 ${maxMb}MB）`);
+      return null;
+    }
+
+    const controller = new AbortController();
+    uploadAbortRef.current = controller;
+    setUploadProgress({
+      visible: true,
+      percent: 0,
+      loaded: 0,
+      total: file.size,
+      status: 'active',
+      message: '正在申请上传地址…',
+    });
+
+    try {
+      const presigned = await presignVideoUpload({
+        filename: file.name,
+        contentType: file.type || 'application/octet-stream',
+        fileSize: file.size,
+      });
+
+      setUploadProgress((prev) => ({ ...prev, message: '正在上传…' }));
+
+      await uploadFileToPresignedUrl(presigned.uploadUrl, file, {
+        headers: presigned.headers,
+        signal: controller.signal,
+        onProgress: (percent, loaded, total) => {
+          setUploadProgress({
+            visible: true,
+            percent,
+            loaded,
+            total,
+            status: 'active',
+            message: percent >= 100 ? '上传完成，正在保存…' : `已上传 ${percent}%`,
+          });
+        },
+      });
+
+      setUploadProgress((prev) => ({ ...prev, percent: 100, status: 'success', message: '上传完成' }));
+      return { objectKey: presigned.objectKey };
+    } catch (error) {
+      const aborted = (error as Error)?.name === 'CanceledError' || controller.signal.aborted;
+      setUploadProgress((prev) => ({
+        ...prev,
+        status: 'exception',
+        message: aborted ? '上传已取消' : '上传失败',
+      }));
+      if (!aborted) {
+        message.error('视频上传到 MinIO 失败，请重试');
+      }
+      return null;
+    } finally {
+      uploadAbortRef.current = null;
+    }
+  };
+
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
       setSubmitting(true);
+
+      const localFile = values.file?.[0]?.originFileObj as File | undefined;
+      let objectKey = '';
+      const cloudUrl = values.cloudUrl?.trim() || '';
+
+      // 视频路径 + 选了本地文件 = 走 MinIO 直传，不再用 multipart 把文件传给 Django。
+      // 注意：上传成功后只回传 objectKey 入库，绝不把 publicUrl 写进 cloud_url —
+      // 视频回放 URL 由后端序列化器基于"当前 MinioConfig"实时拼出。
+      // 这样换 MinIO endpoint / 协议 / CDN 时只需改 admin 一处，DB 里没有任何绝对地址。
+      if (resourceType === 'video' && localFile) {
+        const uploaded = await uploadVideoToMinio(localFile);
+        if (!uploaded) {
+          setSubmitting(false);
+          return;
+        }
+        objectKey = uploaded.objectKey;
+      }
+
       const payload = {
         name: values.name,
         category: values.category,
         description: values.description,
-        cloudUrl: values.cloudUrl?.trim() || '',
-        file: values.file?.[0]?.originFileObj,
+        // cloudUrl 仅承载用户手填的外部 URL；MinIO 直传时由 objectKey 派生播放地址，不污染此字段。
+        cloudUrl,
+        objectKey: objectKey || undefined,
+        // 视频走 MinIO 直传后，本地 file 不再上传给 Django
+        file: resourceType === 'video' ? undefined : localFile,
         clearFile: resourceType === 'image' ? Boolean(values.clearFile) : false,
       };
 
@@ -569,6 +720,8 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
         await config.creator(payload);
       }
 
+      message.success(editingItem ? '保存成功' : '创建成功');
+      resetUploadProgress();
       closeFormModal();
       if (!editingItem) {
         setPage(1);
@@ -717,7 +870,13 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
       <Modal
         title={editingItem ? `编辑${config.title}` : `新建${config.title}`}
         open={formVisible}
-        onCancel={closeFormModal}
+        onCancel={() => {
+          if (uploadProgress.visible && uploadProgress.status === 'active') {
+            handleCancelUpload();
+          }
+          resetUploadProgress();
+          closeFormModal();
+        }}
         onOk={() => void handleSubmit()}
         confirmLoading={submitting}
         destroyOnHidden
@@ -739,18 +898,70 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
             <Input placeholder="请输入云端 URL（选填）" />
           </Form.Item>
           <Form.Item
-            label={resourceType === 'image' ? '上传背景图（选填）' : '上传视频（选填）'}
+            label={
+              resourceType === 'image'
+                ? '上传背景图（选填）'
+                : `上传视频（选填，最大 ${videoUploadConfig?.maxSizeMb ?? 1024}MB）`
+            }
             name="file"
             valuePropName="fileList"
             getValueFromEvent={(event) => event?.fileList}
           >
-            <Upload beforeUpload={() => false} maxCount={1} accept={config.accept}>
+            <Upload
+              beforeUpload={(file) => {
+                // 视频在选择文件时即按管理员配置的大小上限做预校验，避免无效上传。
+                if (resourceType === 'video' && videoUploadConfig?.maxSizeBytes) {
+                  if (file.size > videoUploadConfig.maxSizeBytes) {
+                    message.error(`视频大小超过限制（最大 ${videoUploadConfig.maxSizeMb}MB）`);
+                    return Upload.LIST_IGNORE;
+                  }
+                }
+                return false;
+              }}
+              maxCount={1}
+              accept={config.accept}
+            >
               <Button icon={<UploadOutlined />}>选择文件</Button>
             </Upload>
           </Form.Item>
+
+          {resourceType === 'video' && uploadProgress.visible ? (
+            <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
+                <span>{uploadProgress.message}</span>
+                <span>
+                  {(uploadProgress.loaded / 1024 / 1024).toFixed(1)}MB /{' '}
+                  {(uploadProgress.total / 1024 / 1024).toFixed(1)}MB
+                </span>
+              </div>
+              <Progress
+                percent={uploadProgress.percent}
+                status={uploadProgress.status}
+                size="small"
+              />
+              {uploadProgress.status === 'active' ? (
+                <div className="mt-2 flex justify-end">
+                  <Button size="small" onClick={handleCancelUpload}>
+                    取消上传
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {resourceType === 'video' && videoUploadConfig && !videoUploadConfig.enabled ? (
+            <Alert
+              type="info"
+              showIcon
+              className="!mb-3"
+              message="视频上传暂不可用"
+              description="当前视频上传服务暂未就绪，请稍后再试，或在「云端URL地址」字段中填写已有的视频链接。"
+            />
+          ) : null}
+
           {resourceType === 'video' ? (
             <Typography.Text className="!text-slate-500">
-              上传视频和云端URL都为选填，即便两者都不填写也可以创建视频资源。
+              上传视频和云端URL都为选填，即便两者都不填写也可以创建视频资源。视频会以原扩展名保存，链接长期有效。
             </Typography.Text>
           ) : null}
           {resourceType === 'image' && editingItem ? (

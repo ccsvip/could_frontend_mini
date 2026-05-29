@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { httpClient } from '../client';
 
 export type ResourceType = 'image' | 'video';
@@ -12,6 +13,7 @@ export type ResourceRecord = {
   categoryLabel: string;
   description: string;
   cloudUrl: string;
+  objectKey?: string;
   fileUrl: string;
   fileName: string;
   fileSize: number | null;
@@ -40,6 +42,7 @@ export type ResourcePayload = {
   category: ResourceCategory;
   description?: string;
   cloudUrl?: string;
+  objectKey?: string;
   file?: File;
   clearFile?: boolean;
 };
@@ -50,6 +53,9 @@ const buildFormData = (payload: ResourcePayload) => {
   formData.append('category', payload.category);
   formData.append('description', payload.description || '');
   formData.append('cloudUrl', payload.cloudUrl || '');
+  if (payload.objectKey) {
+    formData.append('objectKey', payload.objectKey);
+  }
   if (payload.file) {
     formData.append('file', payload.file);
   }
@@ -102,4 +108,76 @@ export const updateVideoResource = async (id: number, payload: ResourcePayload) 
 
 export const deleteVideoResource = async (id: number) => {
   await httpClient.delete(`/resources/videos/${id}/`);
+};
+
+// ==================== 视频 MinIO 直传 ====================
+
+export type VideoUploadConfig = {
+  enabled: boolean;
+  maxSizeBytes: number;
+  maxSizeMb: number;
+  bucket: string;
+  expiresIn: number;
+};
+
+export type VideoPresignResponse = {
+  uploadUrl: string;
+  objectKey: string;
+  publicUrl: string;
+  bucket: string;
+  expiresIn: number;
+  maxSizeBytes: number;
+  headers: Record<string, string>;
+};
+
+/**
+ * 拉取当前 MinIO 视频上传约束（不含密钥）。
+ * 后端从 DB MinioConfig 单例读取，留空字段回退到 backend/.env。
+ */
+export const fetchVideoUploadConfig = async () => {
+  const response = await httpClient.get<VideoUploadConfig>('/resources/videos/upload-config/');
+  return response.data;
+};
+
+/**
+ * 申请视频直传 PUT 预签名 URL。
+ * 服务端会按管理员配置的大小上限做二次校验。
+ */
+export const presignVideoUpload = async (params: { filename: string; contentType: string; fileSize: number }) => {
+  const response = await httpClient.post<VideoPresignResponse>('/resources/videos/presign/', {
+    filename: params.filename,
+    contentType: params.contentType,
+    fileSize: params.fileSize,
+  });
+  return response.data;
+};
+
+/**
+ * 把文件 PUT 到 MinIO 预签名 URL。
+ * 单独的 axios 实例（不复用 httpClient）：避免 Bearer token 注入到 MinIO + 错误体不是 JSON envelope。
+ */
+export const uploadFileToPresignedUrl = async (
+  uploadUrl: string,
+  file: File,
+  options: {
+    headers?: Record<string, string>;
+    onProgress?: (percent: number, loaded: number, total: number) => void;
+    signal?: AbortSignal;
+  } = {},
+) => {
+  await axios.put(uploadUrl, file, {
+    headers: options.headers,
+    timeout: 0, // 大文件可能很久；交给后端预签名 URL 自身的 expires 控制
+    signal: options.signal,
+    onUploadProgress: (event) => {
+      if (!options.onProgress) {
+        return;
+      }
+      const total = event.total ?? file.size;
+      const loaded = event.loaded;
+      const percent = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+      options.onProgress(percent, loaded, total);
+    },
+    transformRequest: [(data) => data],
+  });
 };

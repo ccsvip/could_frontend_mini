@@ -62,6 +62,12 @@ from .services.aliyun_commands import (
     AliyunCommandServiceError,
     fetch_aliyun_commands,
 )
+from .services.minio_client import (
+    MinioConfigError,
+    delete_object,
+    get_video_upload_config,
+    presign_video_put_url,
+)
 from .tasks import enqueue_command_change_notification, enqueue_command_notification
 
 
@@ -172,6 +178,90 @@ class VideoResourceViewSet(BaseResourceViewSet):
         'partial_update': [CanUpdateVideoResources],
         'destroy': [CanDeleteVideoResources],
     }
+
+    def perform_destroy(self, instance):
+        # 删除资源前先同步删 MinIO 对象，避免存储里残留垃圾文件。
+        object_key = (instance.object_key or '').strip()
+        super().perform_destroy(instance)
+        if object_key:
+            delete_object(object_key)
+
+
+@extend_schema(
+    tags=['Resources'],
+    summary='获取视频上传配置（不含密钥）',
+    description='返回是否启用、大小上限等约束信息，供前端在选择文件时做即时校验。',
+)
+class VideoUploadConfigView(APIView):
+    permission_classes = [CanCreateVideoResources]
+
+    def get(self, request):
+        # 直接返回原始数据，与 /resources/videos/ 系列接口保持一致（不再额外包 envelope）。
+        return Response(get_video_upload_config())
+
+
+@extend_schema(
+    tags=['Resources'],
+    summary='签发视频直传 PUT 预签名 URL',
+    description='前端调用本接口拿到 uploadUrl 后，直接 PUT 文件到对象存储；上传成功后再用 objectKey 调创建视频资源接口落库。',
+    request={
+        'application/json': {
+            'type': 'object',
+            'required': ['filename', 'fileSize'],
+            'properties': {
+                'filename': {'type': 'string', 'description': '原始文件名，用来保留扩展名（例如 my-video.mp4）'},
+                'contentType': {'type': 'string', 'description': '文件 MIME，例如 video/mp4'},
+                'fileSize': {'type': 'integer', 'description': '文件字节数；服务端会按管理员设置的上限校验'},
+            },
+        }
+    },
+)
+class VideoUploadPresignView(APIView):
+    permission_classes = [CanCreateVideoResources]
+
+    def post(self, request):
+        data = request.data if isinstance(request.data, dict) else {}
+        filename = str(data.get('filename') or '').strip()
+        content_type = str(data.get('contentType') or data.get('content_type') or '').strip()
+        try:
+            file_size = int(data.get('fileSize') or data.get('file_size') or 0)
+        except (TypeError, ValueError):
+            file_size = 0
+
+        if not filename:
+            return Response(
+                {'status': 'error', 'message': 'filename 不能为空', 'code': 40001},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if file_size <= 0:
+            return Response(
+                {'status': 'error', 'message': 'fileSize 必须是正整数', 'code': 40002},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            payload = presign_video_put_url(
+                filename=filename,
+                content_type=content_type,
+                file_size=file_size,
+            )
+        except MinioConfigError as exc:
+            return Response(
+                {'status': 'error', 'message': str(exc), 'code': 40003},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        except Exception as exc:  # pragma: no cover - 防御性
+            # 内部记录原始异常便于排障；对外只透出温和提示。
+            import logging as _logging
+
+            _logging.getLogger(__name__).exception('签发视频上传 URL 失败：%s', exc)
+            return Response(
+                {'status': 'error', 'message': '视频上传服务暂时不可用，请稍后再试', 'code': 50001},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
+        # 成功路径直接返回原始数据，保持与其它 /resources/* 接口一致的解包约定。
+        return Response(payload)
 
 
 SCROLLING_TEXT_LIST_PARAMETERS = [
