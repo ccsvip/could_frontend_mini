@@ -797,7 +797,22 @@ class TaskCommandSerializer(serializers.ModelSerializer):
 
 
 def build_resource_url(request, resource: Resource) -> str:
-    return build_absolute_file_url(request, resource.file) or resource.cloud_url or ''
+    """构造资源对外可访问的 URL。
+
+    优先级（与 ResourceSerializer.get_fileUrl 保持一致）：
+    1. object_key 非空 → 基于当前 MinIO 配置实时拼出来，DB 里不存绝对地址
+    2. cloud_url 非空 → 用户手填的外部 URL，原样返回
+    3. file 非空 → Django MEDIA URL
+    """
+    if resource.object_key:
+        from .services.minio_client import build_public_object_url
+
+        url = build_public_object_url(resource.object_key)
+        if url:
+            return url
+    if resource.cloud_url:
+        return resource.cloud_url
+    return build_absolute_file_url(request, resource.file) or ''
 
 
 def build_task_step_content(request, step: TaskCommandStep) -> dict:
