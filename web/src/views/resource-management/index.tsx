@@ -894,7 +894,37 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
           <Form.Item label="资源说明" name="description">
             <Input.TextArea rows={3} placeholder="请输入资源说明" />
           </Form.Item>
-          <Form.Item label="云端URL地址（选填）" name="cloudUrl">
+
+          {resourceType === 'video' && editingItem && editingItem.hasFile ? (
+            <Form.Item label="当前视频">
+              <div className="flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
+                <div className="min-w-0 flex-1">
+                  <Typography.Text strong className="!block truncate !text-slate-700">
+                    {editingItem.fileName || '已上传视频'}
+                  </Typography.Text>
+                  <Typography.Text className="!text-xs !text-slate-400">已上传</Typography.Text>
+                </div>
+                <Button
+                  size="small"
+                  icon={<EyeOutlined />}
+                  onClick={() => setPreviewItem(editingItem)}
+                  disabled={!hasResourceSource(editingItem)}
+                >
+                  预览
+                </Button>
+              </div>
+            </Form.Item>
+          ) : null}
+
+          <Form.Item
+            label="云端URL地址（选填）"
+            name="cloudUrl"
+            extra={
+              resourceType === 'video' && editingItem && editingItem.hasFile
+                ? '当前已上传视频，此字段仅在清空视频后生效'
+                : undefined
+            }
+          >
             <Input placeholder="请输入云端 URL（选填）" />
           </Form.Item>
           <Form.Item
@@ -906,6 +936,11 @@ export const ResourceManagementPage = ({ resourceType }: ResourceManagementPageP
             name="file"
             valuePropName="fileList"
             getValueFromEvent={(event) => event?.fileList}
+            extra={
+              resourceType === 'video' && editingItem && editingItem.hasFile
+                ? '选择新文件将替换原视频'
+                : undefined
+            }
           >
             <Upload
               beforeUpload={(file) => {

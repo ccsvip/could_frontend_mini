@@ -44,7 +44,9 @@ class Resource(models.Model):
 
     @property
     def has_file(self) -> bool:
-        return bool(self.file)
+        # 视频走 MinIO 直传时，本地 file 为空但 object_key 非空——
+        # 仍应视为"已上传"，否则前端列表卡片会错误地标成"空资源"。
+        return bool(self.file) or bool(self.object_key)
 
 
 class ScrollingText(models.Model):
