@@ -1,6 +1,7 @@
 from django.db.models import Q
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
 from .point_models import Point
 from .point_serializers import PointSerializer
 from .views import PermissionMappedModelViewSet
@@ -38,8 +39,8 @@ POINT_LIST_PARAMETERS = [
         name='all',
         description=(
             '是否一次性返回全部数据并跳过分页。'
-            '传 true / 1 / yes：响应不再是 {count,next,previous,results} 分页结构，'
-            '而是直接返回扁平的点位数组（适合数字人客户端一次拉满）。'
+            '传 true / 1 / yes：响应仍保持 {count,next,previous,results} 分页结构，'
+            'next/previous 固定为 null，results 包含全部点位（适合数字人客户端一次拉满）。'
             '默认 false：保持分页（page / page_size）。'
         ),
         required=False,
@@ -67,7 +68,8 @@ POINT_LIST_PARAMETERS = [
         description=(
             '返回点位列表。默认情况下仅返回 is_active=true 且 is_show=true 的点位，'
             '适合数字人运行时消费；后台管理需要看到全部点位时请传 include_hidden=true。'
-            '需要一次拉满（不分页）时传 all=true，响应将是扁平数组。'
+            '需要一次拉满（不分页）时传 all=true，响应仍为 {count,next,previous,results} 结构，'
+            'next/previous 为 null，results 包含全部点位。'
         ),
         parameters=POINT_LIST_PARAMETERS,
     ),
@@ -97,12 +99,21 @@ class PointViewSet(PermissionMappedModelViewSet):
         """允许任何人访问，忽略父类基于 permission_map 的权限逻辑"""
         return [AllowAny()]
 
-    def paginate_queryset(self, queryset):
-        """支持 ?all=true 一次性返回全部数据（跳过分页）。"""
-        all_flag = self.request.query_params.get('all', '').strip().lower()
+    def list(self, request, *args, **kwargs):
+        """List 动作：支持 ?all=true 一次性返回全部数据，但保留与默认分页一致的
+        ``{count, next, previous, results}`` 包络，避免前端在两种调用方式下拿到形状不同的响应。
+        """
+        queryset = self.filter_queryset(self.get_queryset())
+        all_flag = request.query_params.get('all', '').strip().lower()
         if all_flag in _TRUTHY:
-            return None
-        return super().paginate_queryset(queryset)
+            serializer = self.get_serializer(queryset, many=True)
+            return Response({
+                'count': len(serializer.data),
+                'next': None,
+                'previous': None,
+                'results': serializer.data,
+            })
+        return super().list(request, *args, **kwargs)
 
     def get_queryset(self):
         queryset = Point.objects.order_by('command', 'id')
