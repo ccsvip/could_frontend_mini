@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{{ title }}</h1>
+
+  {% if messages %}
+    <ul class="messagelist">
+      {% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="module">
+    <h2>连接状态</h2>
+    <p>{{ cache_status.message }}</p>
+  </div>
+
+  <div class="module">
+    <h2>业务缓存</h2>
+    <form method="post" style="margin: 0 0 16px;">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="clear_all">
+      <input type="submit" class="default" value="清理全部业务缓存">
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">模块</th>
+          <th scope="col">说明</th>
+          <th scope="col">缓存键数量</th>
+          <th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for summary in summaries %}
+          <tr>
+            <th scope="row">{{ summary.label }}</th>
+            <td>{{ summary.description }}</td>
+            <td>{{ summary.cache_key_count }}</td>
+            <td>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="clear_namespace">
+                <input type="hidden" name="namespace" value="{{ summary.namespace }}">
+                <input type="submit" value="清理该模块">
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4">暂无业务缓存模块</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -9,7 +9,7 @@ from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 
 from apps.accounts.models import PermissionPoint, Role, UserRole
-from apps.resources.models import Resource
+from apps.resources.models import Resource, TaskCommand
 from apps.resources.services.feishu import send_feishu_text
 from apps.resources.tasks import notify_command_event_task
 
@@ -253,6 +253,46 @@ class BackendManagementFlowApiTests(APITestCase):
         self.assertEqual(delete_args[4], '')
         self.assertEqual(delete_args[5], 'NOTIFY_TASK_UPDATED')
         self.assertEqual(delete_args[6], '')
+
+    def test_task_command_review_state_defaults_to_pending_and_is_admin_controlled(self):
+        self.grant_permissions(
+            'commands.groups.create',
+            'commands.tasks.create',
+            'commands.tasks.update',
+            'commands.tasks.view',
+        )
+        group_id = self.create_group('task', 'Review Task Group')
+
+        create_response = self.client.post(
+            '/api/v1/commands/tasks/',
+            {
+                'groupId': group_id,
+                'name': 'Review Pending Task',
+                'command': 'REVIEW_PENDING_TASK',
+                'isActive': True,
+                'tasks': [{'order': 1, 'type': 'text', 'text': 'wait for admin'}],
+            },
+            format='json',
+        )
+        task_id = create_response.data['id']
+        update_response = self.client.patch(
+            f'/api/v1/commands/tasks/{task_id}/',
+            {
+                'groupId': group_id,
+                'name': 'Review Pending Task',
+                'command': 'REVIEW_PENDING_TASK',
+                'isActive': True,
+                'isUploaded': True,
+                'tasks': [{'order': 1, 'type': 'text', 'text': 'still waiting'}],
+            },
+            format='json',
+        )
+
+        self.assertEqual(create_response.status_code, status.HTTP_201_CREATED)
+        self.assertFalse(create_response.data['isUploaded'])
+        self.assertEqual(update_response.status_code, status.HTTP_200_OK)
+        self.assertFalse(update_response.data['isUploaded'])
+        self.assertFalse(TaskCommand.objects.get(pk=task_id).is_uploaded)
 
     def test_command_group_create_does_not_wait_for_feishu_delivery(self):
         self.grant_permissions('commands.groups.create')

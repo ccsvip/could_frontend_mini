@@ -589,8 +589,17 @@ export const CommandWorkspacePage = () => {
         await createTaskCommand(payload);
       }
 
+      const shouldShowReviewNotice = !editingTask;
       closeTaskModal();
       await loadCommands(selectedGroup, { page: commandPage, keyword: commandKeyword });
+      if (shouldShowReviewNotice) {
+        Modal.success({
+          title: '任务指令已提交',
+          content: '系统已通知管理员，当前状态为待审核，请等待管理员审核。审核通过后会显示为已审核通过。',
+          okText: '确定',
+          centered: true,
+        });
+      }
     } catch {
       // 表单校验和请求错误由 Ant Design 与全局拦截器展示。
     } finally {
@@ -985,6 +994,7 @@ export const CommandWorkspacePage = () => {
               </Typography.Title>
               <Tag color="blue">{item.command}</Tag>
               <Tag color={item.isActive ? 'green' : 'default'}>{item.isActive ? '启用' : '停用'}</Tag>
+              <Tag color={item.isUploaded ? 'green' : 'gold'}>{item.isUploaded ? '已审核通过' : '待审核'}</Tag>
             </div>
           </div>
           <Space size={8} wrap>

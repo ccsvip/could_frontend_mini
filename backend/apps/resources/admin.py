@@ -45,9 +45,10 @@ class TaskCommandStepInline(admin.TabularInline):
 
 @admin.register(TaskCommand)
 class TaskCommandAdmin(admin.ModelAdmin):
-    list_display = ('name', 'group', 'command_code', 'is_active', 'task_count', 'updated_at')
+    list_display = ('name', 'group', 'command_code', 'is_active', 'is_uploaded', 'task_count', 'updated_at')
+    list_editable = ('is_uploaded',)
     search_fields = ('name', 'command_code')
-    list_filter = ('group', 'is_active', 'updated_at')
+    list_filter = ('group', 'is_active', 'is_uploaded', 'updated_at')
     readonly_fields = ('created_at', 'updated_at')
     autocomplete_fields = ('group',)
     inlines = (TaskCommandStepInline,)

@@ -255,6 +255,7 @@ class TaskCommand(models.Model):
     name = models.CharField('名称', max_length=128)
     command_code = models.CharField('指令', max_length=128, unique=True)
     is_active = models.BooleanField('是否启用', default=True)
+    is_uploaded = models.BooleanField('是否上传', default=False, help_text='False=待审核，True=已审核通过')
     created_at = models.DateTimeField('创建时间', auto_now_add=True)
     updated_at = models.DateTimeField('更新时间', auto_now=True)
 

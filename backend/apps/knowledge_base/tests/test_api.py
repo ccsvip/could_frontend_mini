@@ -7,6 +7,7 @@ import tempfile
 import zipfile
 from unittest.mock import patch
 
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
@@ -14,6 +15,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from apps.accounts.models import PermissionPoint, Role, UserRole
+from apps.knowledge_base.admin import KnowledgeDocumentAdmin
 from apps.knowledge_base.models import KnowledgeDocument
 
 User = get_user_model()
@@ -241,3 +243,22 @@ class KnowledgeBaseApiTests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_admin_status_update_invalidates_knowledge_base_list_cache(self):
+        self.grant_permissions('knowledge_base.view')
+        document = self.create_document(name='admin-status-cache.pdf', content=b'cache-status')
+
+        first_response = self.client.get('/api/v1/knowledge-base/')
+        self.assertEqual(first_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(first_response.data['results'][0]['processingStatus'], KnowledgeDocument.STATUS_PENDING)
+
+        document.processing_status = KnowledgeDocument.STATUS_APPROVED
+        document.processing_result = 'approved in django admin'
+        model_admin = KnowledgeDocumentAdmin(KnowledgeDocument, admin.site)
+        model_admin.save_model(None, document, None, change=True)
+
+        second_response = self.client.get('/api/v1/knowledge-base/')
+
+        self.assertEqual(second_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(second_response.data['results'][0]['processingStatus'], KnowledgeDocument.STATUS_APPROVED)
+        self.assertEqual(second_response.data['results'][0]['processingResult'], 'approved in django admin')

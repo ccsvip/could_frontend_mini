@@ -704,6 +704,7 @@ class TaskCommandSerializer(serializers.ModelSerializer):
     groupName = serializers.CharField(source='group.name', read_only=True)
     command = serializers.CharField(source='command_code')
     isActive = serializers.BooleanField(source='is_active', required=False, default=True)
+    isUploaded = serializers.BooleanField(source='is_uploaded', read_only=True)
     tasks = TaskCommandStepsField()
 
     class Meta:
@@ -715,11 +716,12 @@ class TaskCommandSerializer(serializers.ModelSerializer):
             'name',
             'command',
             'isActive',
+            'isUploaded',
             'tasks',
             'created_at',
             'updated_at',
         )
-        read_only_fields = ('id', 'groupName', 'created_at', 'updated_at')
+        read_only_fields = ('id', 'groupName', 'isUploaded', 'created_at', 'updated_at')
 
     def validate(self, attrs):
         attrs = super().validate(attrs)

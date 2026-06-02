@@ -102,6 +102,7 @@ export type TaskCommandRecord = {
   name: string;
   command: string;
   isActive: boolean;
+  isUploaded: boolean;
   tasks: TaskCommandStepRecord[];
   created_at: string;
   updated_at: string;
