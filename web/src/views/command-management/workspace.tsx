@@ -595,7 +595,7 @@ export const CommandWorkspacePage = () => {
       if (shouldShowReviewNotice) {
         Modal.success({
           title: '任务指令已提交',
-          content: '系统已通知管理员，当前状态为待审核，请等待管理员审核。审核通过后会显示为已审核通过。',
+          content: '请等待后台服务器生效',
           okText: '确定',
           centered: true,
         });
@@ -994,7 +994,7 @@ export const CommandWorkspacePage = () => {
               </Typography.Title>
               <Tag color="blue">{item.command}</Tag>
               <Tag color={item.isActive ? 'green' : 'default'}>{item.isActive ? '启用' : '停用'}</Tag>
-              <Tag color={item.isUploaded ? 'green' : 'gold'}>{item.isUploaded ? '已审核通过' : '待审核'}</Tag>
+              <Tag color={item.isUploaded ? 'green' : 'gold'}>{item.isUploaded ? '已生效' : '待生效'}</Tag>
             </div>
           </div>
           <Space size={8} wrap>
