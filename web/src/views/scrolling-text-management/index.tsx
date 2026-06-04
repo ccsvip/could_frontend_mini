@@ -13,7 +13,6 @@ import {
   Form,
   Input,
   Modal,
-  Pagination,
   Popconfirm,
   Select,
   Space,
@@ -70,9 +69,6 @@ export const ScrollingTextManagementPage = () => {
 
   const [items, setItems] = useState<ScrollingTextRecord[]>([]);
   const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(1);
-  const [pageSize] = useState(10);
-  const [total, setTotal] = useState(0);
   const [existingRecordCount, setExistingRecordCount] = useState<number | null>(null);
   const [keyword, setKeyword] = useState('');
   const [statusFilter, setStatusFilter] = useState<ScrollingTextStatusFilter>('all');
@@ -85,8 +81,8 @@ export const ScrollingTextManagementPage = () => {
   const titleFilter = searchParams.get('title')?.trim() || '';
 
   const query = useMemo<ScrollingTextListQuery>(
-    () => ({ page, title: titleFilter, keyword, status: statusFilter, lang: 'zh' }),
-    [page, titleFilter, keyword, statusFilter],
+    () => ({ page: 1, title: titleFilter, keyword, status: statusFilter, lang: 'zh' }),
+    [titleFilter, keyword, statusFilter],
   );
   const canOpenCreate = existingRecordCount === 0;
 
@@ -96,7 +92,6 @@ export const ScrollingTextManagementPage = () => {
       try {
         const response = await fetchScrollingTexts(nextQuery);
         setItems(response.results);
-        setTotal(response.count);
       } catch {
         // 错误由请求拦截器统一提示。
       } finally {
@@ -159,11 +154,7 @@ export const ScrollingTextManagementPage = () => {
       await deleteScrollingText(item.id);
       setExistingRecordCount((current) => (current === null ? current : Math.max(current - 1, 0)));
       void refreshRecordLimit();
-      if (items.length === 1 && page > 1) {
-        setPage((current) => current - 1);
-      } else {
-        void loadData();
-      }
+      void loadData();
     } catch {
       // 错误由请求拦截器统一提示。
     }
@@ -189,11 +180,8 @@ export const ScrollingTextManagementPage = () => {
       }
 
       closeFormModal();
-      if (!editingItem) {
-        setPage(1);
-      }
       void refreshRecordLimit();
-      void loadData(editingItem ? query : { ...query, page: 1 });
+      void loadData(query);
     } catch {
       // 表单校验和接口错误均在原处展示。
     } finally {
@@ -303,7 +291,6 @@ export const ScrollingTextManagementPage = () => {
               placeholder="搜索标题或文本"
               onSearch={(value) => {
                 setKeyword(value.trim());
-                setPage(1);
               }}
               className="!w-60"
             />
@@ -312,7 +299,6 @@ export const ScrollingTextManagementPage = () => {
               options={statusOptions as unknown as { label: string; value: string }[]}
               onChange={(value) => {
                 setStatusFilter(value as ScrollingTextStatusFilter);
-                setPage(1);
               }}
               className="!w-36"
             />
@@ -338,18 +324,6 @@ export const ScrollingTextManagementPage = () => {
           locale={{ emptyText: <Empty description="暂无滚动文本" /> }}
           scroll={{ x: 920 }}
         />
-      </Card>
-
-      <Card variant="borderless" className="!rounded-xl !border !border-slate-200/70 !shadow-card">
-        <div className="flex justify-end">
-          <Pagination
-            current={page}
-            pageSize={pageSize}
-            total={total}
-            showSizeChanger={false}
-            onChange={(nextPage) => setPage(nextPage)}
-          />
-        </div>
       </Card>
 
       <Modal
@@ -393,11 +367,18 @@ export const ScrollingTextManagementPage = () => {
                       </Space>
                     }
                     extra={
-                      fields.length > 1 ? (
+                      <Space size={4} wrap>
+                        {index > 0 ? (
+                          <Button type="link" icon={<PlusOutlined />} onClick={() => add({ order: index + 1, zh: '', en: '' }, index)}>
+                            向上插入
+                          </Button>
+                        ) : null}
+                        {fields.length > 1 ? (
                         <Button danger type="link" icon={<DeleteOutlined />} onClick={() => remove(fieldName)}>
                           删除
                         </Button>
-                      ) : null
+                      ) : null}
+                      </Space>
                     }
                   >
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
