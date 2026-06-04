@@ -73,6 +73,7 @@ export const ScrollingTextManagementPage = () => {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [total, setTotal] = useState(0);
+  const [existingRecordCount, setExistingRecordCount] = useState<number | null>(null);
   const [keyword, setKeyword] = useState('');
   const [statusFilter, setStatusFilter] = useState<ScrollingTextStatusFilter>('all');
   const [previewItem, setPreviewItem] = useState<ScrollingTextRecord | null>(null);
@@ -87,6 +88,7 @@ export const ScrollingTextManagementPage = () => {
     () => ({ page, title: titleFilter, keyword, status: statusFilter, lang: 'zh' }),
     [page, titleFilter, keyword, statusFilter],
   );
+  const canOpenCreate = existingRecordCount === 0;
 
   const loadData = useCallback(
     async (nextQuery: ScrollingTextListQuery = query) => {
@@ -104,11 +106,27 @@ export const ScrollingTextManagementPage = () => {
     [query],
   );
 
+  const refreshRecordLimit = useCallback(async () => {
+    try {
+      const response = await fetchScrollingTexts({ page: 1, status: 'all', lang: 'zh' });
+      setExistingRecordCount(response.count);
+    } catch {
+      // 閿欒鐢辫姹傛嫤鎴櫒缁熶竴鎻愮ず銆?
+    }
+  }, []);
+
   useEffect(() => {
     void loadData();
   }, [loadData]);
 
+  useEffect(() => {
+    void refreshRecordLimit();
+  }, [refreshRecordLimit]);
+
   const openCreateModal = () => {
+    if (!canOpenCreate) {
+      return;
+    }
     setEditingItem(null);
     form.resetFields();
     form.setFieldsValue({
@@ -139,6 +157,8 @@ export const ScrollingTextManagementPage = () => {
   const handleDelete = async (item: ScrollingTextRecord) => {
     try {
       await deleteScrollingText(item.id);
+      setExistingRecordCount((current) => (current === null ? current : Math.max(current - 1, 0)));
+      void refreshRecordLimit();
       if (items.length === 1 && page > 1) {
         setPage((current) => current - 1);
       } else {
@@ -165,12 +185,14 @@ export const ScrollingTextManagementPage = () => {
         await updateScrollingText(editingItem.id, payload);
       } else {
         await createScrollingText(payload);
+        setExistingRecordCount(1);
       }
 
       closeFormModal();
       if (!editingItem) {
         setPage(1);
       }
+      void refreshRecordLimit();
       void loadData(editingItem ? query : { ...query, page: 1 });
     } catch {
       // 表单校验和接口错误均在原处展示。
@@ -298,7 +320,7 @@ export const ScrollingTextManagementPage = () => {
               刷新
             </Button>
             {canCreate ? (
-              <Button type="primary" icon={<PlusOutlined />} onClick={openCreateModal}>
+              <Button type="primary" icon={<PlusOutlined />} onClick={openCreateModal} disabled={!canOpenCreate}>
                 新增滚动文本
               </Button>
             ) : null}
@@ -338,7 +360,8 @@ export const ScrollingTextManagementPage = () => {
         confirmLoading={submitting}
         destroyOnHidden
         forceRender
-        width={760}
+        width="min(92vw, 56rem)"
+        className="scrolling-text-form-modal"
         okText={editingItem ? '保存' : '创建'}
         cancelText="取消"
       >
