@@ -1,0 +1,2114 @@
+{
+  "projectName": "索灵智能数字人管理平台",
+  "projectDescription": "面向数字人业务的全栈管理平台，包含 React/TypeScript 前端、Django REST 后端、Celery 异步任务、PostgreSQL/Redis/MinIO 与 Docker Compose 部署配置。",
+  "languages": [
+    "config",
+    "css",
+    "dockerfile",
+    "html",
+    "javascript",
+    "json",
+    "makefile",
+    "markdown",
+    "python",
+    "txt",
+    "typescript",
+    "unknown",
+    "yaml"
+  ],
+  "frameworks": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Ant Design",
+    "Zustand",
+    "React Router",
+    "Tailwind CSS",
+    "Axios",
+    "Django",
+    "Django REST Framework",
+    "Celery",
+    "PostgreSQL",
+    "Redis",
+    "MinIO",
+    "Docker Compose"
+  ],
+  "files": [
+    {
+      "path": ".augment/rules/aug.md",
+      "language": "markdown",
+      "sizeLines": 4,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".env",
+      "language": "config",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 82,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 91,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/apps/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/admin.py",
+      "language": "python",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/apps.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0002_alter_accountapplication_phone.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0003_role_menu_permissionpoint_userrole.py",
+      "language": "python",
+      "sizeLines": 166,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0004_menu_parent.py",
+      "language": "python",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/migrations/0005_accountapplication_username.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/models.py",
+      "language": "python",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/permissions.py",
+      "language": "python",
+      "sizeLines": 275,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/serializers.py",
+      "language": "python",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/services/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/services/notifications.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/services/permissions.py",
+      "language": "python",
+      "sizeLines": 125,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/tasks.py",
+      "language": "python",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/tests.py",
+      "language": "python",
+      "sizeLines": 203,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/urls.py",
+      "language": "python",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/accounts/views.py",
+      "language": "python",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/admin.py",
+      "language": "python",
+      "sizeLines": 401,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/api_catalog.py",
+      "language": "python",
+      "sizeLines": 201,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/apps.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/migrations/0002_alter_pointapitest_options.py",
+      "language": "python",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/migrations/0003_apitester.py",
+      "language": "python",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/models.py",
+      "language": "python",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/admin_examples/tests.py",
+      "language": "python",
+      "sizeLines": 400,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/admin.py",
+      "language": "python",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/apps/ai_models/apps.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/0002_chatconversation_chatmessage.py",
+      "language": "python",
+      "sizeLines": 123,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/0003_chatconversation_system_prompt.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/0004_chatconversation_temperature_and_more.py",
+      "language": "python",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/migrations/0005_chat_summary_message_feedback.py",
+      "language": "python",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/models.py",
+      "language": "python",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/serializers.py",
+      "language": "python",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/tests/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/tests/test_chat_api.py",
+      "language": "python",
+      "sizeLines": 408,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/tests/test_llm_provider_api.py",
+      "language": "python",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/urls.py",
+      "language": "python",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/ai_models/views.py",
+      "language": "python",
+      "sizeLines": 917,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/admin.py",
+      "language": "python",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/apps.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/management/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/management/commands/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/management/commands/seed_devices.py",
+      "language": "python",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/management/commands/seed_operations_periodic_tasks.py",
+      "language": "python",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/models.py",
+      "language": "python",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/serializers.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/tasks.py",
+      "language": "python",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/urls.py",
+      "language": "python",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/devices/views.py",
+      "language": "python",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/admin.py",
+      "language": "python",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/apps.py",
+      "language": "python",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/migrations/0002_access_data.py",
+      "language": "python",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/models.py",
+      "language": "python",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/serializers.py",
+      "language": "python",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/services.py",
+      "language": "python",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/tests/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/tests/_helpers.py",
+      "language": "python",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/tests/test_access_data.py",
+      "language": "python",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/tests/test_api.py",
+      "language": "python",
+      "sizeLines": 264,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/urls.py",
+      "language": "python",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/knowledge_base/views.py",
+      "language": "python",
+      "sizeLines": 215,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/admin.py",
+      "language": "python",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 48,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/apps/resources/apps.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0001_initial.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0002_seed_access_data.py",
+      "language": "python",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0003_voicetone_and_access_data.py",
+      "language": "python",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0004_voicetone_remove_nickname_add_audio.py",
+      "language": "python",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0005_voicetone_icon_is_visible.py",
+      "language": "python",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0006_modelasset_and_access_data.py",
+      "language": "python",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0007_update_admin_labels.py",
+      "language": "python",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0008_controlcommand_and_access_data.py",
+      "language": "python",
+      "sizeLines": 291,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0009_aliyun_command_access_data.py",
+      "language": "python",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0010_point_resources_and_points.py",
+      "language": "python",
+      "sizeLines": 140,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0011_navigationcommand_and_access_data.py",
+      "language": "python",
+      "sizeLines": 157,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0012_point_workflow_steps.py",
+      "language": "python",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0013_remove_aliyun_command_menu.py",
+      "language": "python",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0014_command_types_menu_tree.py",
+      "language": "python",
+      "sizeLines": 168,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0015_backend_management_flow_schema.py",
+      "language": "python",
+      "sizeLines": 223,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0016_backend_management_flow_access.py",
+      "language": "python",
+      "sizeLines": 159,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0017_taskcommandstep_delay_seconds.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0018_resource_cloud_url.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0019_resource_cloud_url_length.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0020_scrolling_text_and_access_data.py",
+      "language": "python",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0021_taskcommandstep_image_text.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0022_control_command_value_type.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0023_control_command_value_type_ascii.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0024_taskcommandstep_inner_tasks.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0025_taskcommandstep_wait_for_inner_tasks.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0026_taskcommandstep_is_show.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0027_point_is_show.py",
+      "language": "python",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0028_minio_config_and_resource_object_key.py",
+      "language": "python",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0029_drop_minio_presigned_url_expires_seconds.py",
+      "language": "python",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0030_clear_video_resource_polluted_cloud_url.py",
+      "language": "python",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0031_taskcommand_is_uploaded.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/migrations/0032_admin_log_sequence_and_minioconfig_label.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/models.py",
+      "language": "python",
+      "sizeLines": 426,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/point_admin.py",
+      "language": "python",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/point_models.py",
+      "language": "python",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/point_runtime.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/point_serializers.py",
+      "language": "python",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/point_views.py",
+      "language": "python",
+      "sizeLines": 135,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/serializers.py",
+      "language": "python",
+      "sizeLines": 921,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/services/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/services/aliyun_commands.py",
+      "language": "python",
+      "sizeLines": 271,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/services/feishu.py",
+      "language": "python",
+      "sizeLines": 422,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/services/minio_client.py",
+      "language": "python",
+      "sizeLines": 299,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tasks.py",
+      "language": "python",
+      "sizeLines": 119,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_admin_control_command.py",
+      "language": "python",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_admin_model_asset.py",
+      "language": "python",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_aliyun_command_access_data.py",
+      "language": "python",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_aliyun_command_api.py",
+      "language": "python",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_backend_management_flow_api.py",
+      "language": "python",
+      "sizeLines": 774,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_business_metadata_cache_api.py",
+      "language": "python",
+      "sizeLines": 135,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_control_command_access_data.py",
+      "language": "python",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_model_asset_access_data.py",
+      "language": "python",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_model_asset_api.py",
+      "language": "python",
+      "sizeLines": 209,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_point_access_data.py",
+      "language": "python",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_point_list_shape.py",
+      "language": "python",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_resource_api.py",
+      "language": "python",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_scrolling_text_access_data.py",
+      "language": "python",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_scrolling_text_api.py",
+      "language": "python",
+      "sizeLines": 207,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_voice_tone_access_data.py",
+      "language": "python",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/tests/test_voice_tone_api.py",
+      "language": "python",
+      "sizeLines": 215,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/urls.py",
+      "language": "python",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/apps/resources/views.py",
+      "language": "python",
+      "sizeLines": 934,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 176,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/config/__init__.py",
+      "language": "python",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/business_cache.py",
+      "language": "python",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/cache_admin.py",
+      "language": "python",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/celery.py",
+      "language": "python",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/exceptions.py",
+      "language": "python",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/operations_admin.py",
+      "language": "python",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/pagination.py",
+      "language": "python",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/settings/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "language": "python",
+      "sizeLines": 275,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/settings/dev.py",
+      "language": "python",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/settings/prod.py",
+      "language": "python",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tasks.py",
+      "language": "python",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tests/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tests/test_business_cache.py",
+      "language": "python",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tests/test_cache_admin.py",
+      "language": "python",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tests/test_cache_settings.py",
+      "language": "python",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/tests/test_operations_admin.py",
+      "language": "python",
+      "sizeLines": 189,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/urls.py",
+      "language": "python",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/config/wsgi.py",
+      "language": "python",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 36,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "backend/manage.py",
+      "language": "python",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "language": "txt",
+      "sizeLines": 17,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "backend/templates/admin/cache_management.html",
+      "language": "html",
+      "sizeLines": 61,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "backend/templates/admin/operations_dashboard.html",
+      "language": "html",
+      "sizeLines": 123,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 82,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docker-compose.yaml",
+      "language": "yaml",
+      "sizeLines": 122,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "Makefile",
+      "language": "makefile",
+      "sizeLines": 1,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 213,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 70,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 159,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 10,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "web/index.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "web/package.json",
+      "language": "json",
+      "sizeLines": 32,
+      "fileCategory": "config"
+    },
+    {
+      "path": "web/postcss.config.js",
+      "language": "javascript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-command-export-format.mjs",
+      "language": "javascript",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-command-export-management-state.mjs",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-command-workspace-card-layout.mjs",
+      "language": "javascript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-command-workspace-pagination.mjs",
+      "language": "javascript",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-task-command-review-state.mjs",
+      "language": "javascript",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/scripts/test-task-step-form-list-static.mjs",
+      "language": "javascript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 48,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/src/api/client.ts",
+      "language": "typescript",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/auth.ts",
+      "language": "typescript",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/chat.ts",
+      "language": "typescript",
+      "sizeLines": 230,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/commands.ts",
+      "language": "typescript",
+      "sizeLines": 234,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/devices.ts",
+      "language": "typescript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/knowledge-base.ts",
+      "language": "typescript",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/llm-providers.ts",
+      "language": "typescript",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/models.ts",
+      "language": "typescript",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/point-management.ts",
+      "language": "typescript",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/resources.ts",
+      "language": "typescript",
+      "sizeLines": 183,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/scrolling-texts.ts",
+      "language": "typescript",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/api/modules/voice-tones.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/components/brand-mark.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/components/chat-markdown.tsx",
+      "language": "typescript",
+      "sizeLines": 198,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/layouts/dashboard-layout.tsx",
+      "language": "typescript",
+      "sizeLines": 534,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "language": "typescript",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/router/index.tsx",
+      "language": "typescript",
+      "sizeLines": 338,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/store/auth.ts",
+      "language": "typescript",
+      "sizeLines": 175,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/styles/index.css",
+      "language": "css",
+      "sizeLines": 580,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "web/src/views/account-applications/index.tsx",
+      "language": "typescript",
+      "sizeLines": 210,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/src/views/asr-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/asr-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/chat-room.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/chat-room/index.tsx",
+      "language": "typescript",
+      "sizeLines": 1140,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management.ts",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "web/src/views/command-management/command-export-format.ts",
+      "language": "typescript",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/command-export-state.ts",
+      "language": "typescript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/export.tsx",
+      "language": "typescript",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/groups.tsx",
+      "language": "typescript",
+      "sizeLines": 217,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 313,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/points.tsx",
+      "language": "typescript",
+      "sizeLines": 243,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/task-step-form-list.tsx",
+      "language": "typescript",
+      "sizeLines": 535,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/tasks.tsx",
+      "language": "typescript",
+      "sizeLines": 369,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/command-management/workspace.tsx",
+      "language": "typescript",
+      "sizeLines": 1304,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/device-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 239,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/knowledge-base/index.tsx",
+      "language": "typescript",
+      "sizeLines": 525,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/llm-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/llm-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 475,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/login/index.tsx",
+      "language": "typescript",
+      "sizeLines": 289,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/model-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/model-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 706,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/resource-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/resource-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 1048,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/scrolling-text-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/scrolling-text-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 439,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/tts-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/tts-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/voice-tone-management.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/views/voice-tone-management/index.tsx",
+      "language": "typescript",
+      "sizeLines": 624,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/src/vite-env.d.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/tailwind.config.ts",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "web/tsconfig.app.json",
+      "language": "json",
+      "sizeLines": 20,
+      "fileCategory": "config"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "language": "json",
+      "sizeLines": 7,
+      "fileCategory": "config"
+    },
+    {
+      "path": "web/tsconfig.node.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "web/vite.config.ts",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 250,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "large",
+  "stats": {
+    "filesScanned": 250,
+    "byCategory": {
+      "docs": 15,
+      "config": 5,
+      "code": 222,
+      "infra": 4,
+      "markup": 4
+    },
+    "byLanguage": {
+      "markdown": 14,
+      "config": 1,
+      "unknown": 1,
+      "python": 163,
+      "dockerfile": 2,
+      "txt": 1,
+      "html": 3,
+      "yaml": 1,
+      "makefile": 1,
+      "json": 4,
+      "javascript": 7,
+      "typescript": 51,
+      "css": 1
+    }
+  },
+  "importMap": {
+    ".augment/rules/aug.md": [],
+    ".env": [],
+    ".understand-anything/.understandignore": [],
+    "AGENTS.md": [],
+    "backend/AGENTS.md": [],
+    "backend/apps/__init__.py": [],
+    "backend/apps/accounts/__init__.py": [],
+    "backend/apps/accounts/admin.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/accounts/apps.py": [],
+    "backend/apps/accounts/migrations/__init__.py": [],
+    "backend/apps/accounts/migrations/0001_initial.py": [],
+    "backend/apps/accounts/migrations/0002_alter_accountapplication_phone.py": [],
+    "backend/apps/accounts/migrations/0003_role_menu_permissionpoint_userrole.py": [],
+    "backend/apps/accounts/migrations/0004_menu_parent.py": [],
+    "backend/apps/accounts/migrations/0005_accountapplication_username.py": [],
+    "backend/apps/accounts/models.py": [],
+    "backend/apps/accounts/permissions.py": [
+      "backend/apps/accounts/services/permissions.py"
+    ],
+    "backend/apps/accounts/serializers.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/accounts/services/permissions.py"
+    ],
+    "backend/apps/accounts/services/__init__.py": [],
+    "backend/apps/accounts/services/notifications.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/services/feishu.py"
+    ],
+    "backend/apps/accounts/services/permissions.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/accounts/tasks.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/accounts/services/notifications.py"
+    ],
+    "backend/apps/accounts/tests.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/accounts/tasks.py"
+    ],
+    "backend/apps/accounts/urls.py": [
+      "backend/apps/accounts/views.py"
+    ],
+    "backend/apps/accounts/views.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/accounts/permissions.py",
+      "backend/apps/accounts/serializers.py",
+      "backend/apps/accounts/services/notifications.py",
+      "backend/apps/accounts/tasks.py"
+    ],
+    "backend/apps/admin_examples/__init__.py": [],
+    "backend/apps/admin_examples/admin.py": [
+      "backend/apps/admin_examples/api_catalog.py",
+      "backend/apps/admin_examples/models.py",
+      "backend/apps/resources/point_runtime.py"
+    ],
+    "backend/apps/admin_examples/api_catalog.py": [],
+    "backend/apps/admin_examples/apps.py": [],
+    "backend/apps/admin_examples/migrations/__init__.py": [],
+    "backend/apps/admin_examples/migrations/0001_initial.py": [],
+    "backend/apps/admin_examples/migrations/0002_alter_pointapitest_options.py": [],
+    "backend/apps/admin_examples/migrations/0003_apitester.py": [],
+    "backend/apps/admin_examples/models.py": [
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/admin_examples/tests.py": [
+      "backend/apps/admin_examples/api_catalog.py",
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/ai_models/__init__.py": [],
+    "backend/apps/ai_models/admin.py": [
+      "backend/apps/ai_models/models.py"
+    ],
+    "backend/apps/ai_models/AGENTS.md": [],
+    "backend/apps/ai_models/apps.py": [],
+    "backend/apps/ai_models/migrations/__init__.py": [],
+    "backend/apps/ai_models/migrations/0001_initial.py": [],
+    "backend/apps/ai_models/migrations/0002_chatconversation_chatmessage.py": [],
+    "backend/apps/ai_models/migrations/0003_chatconversation_system_prompt.py": [],
+    "backend/apps/ai_models/migrations/0004_chatconversation_temperature_and_more.py": [],
+    "backend/apps/ai_models/migrations/0005_chat_summary_message_feedback.py": [],
+    "backend/apps/ai_models/models.py": [],
+    "backend/apps/ai_models/serializers.py": [
+      "backend/apps/ai_models/models.py"
+    ],
+    "backend/apps/ai_models/tests/__init__.py": [],
+    "backend/apps/ai_models/tests/test_chat_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/ai_models/models.py",
+      "backend/apps/ai_models/views.py"
+    ],
+    "backend/apps/ai_models/tests/test_llm_provider_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/ai_models/models.py"
+    ],
+    "backend/apps/ai_models/urls.py": [
+      "backend/apps/ai_models/views.py"
+    ],
+    "backend/apps/ai_models/views.py": [
+      "backend/apps/accounts/permissions.py",
+      "backend/apps/ai_models/models.py",
+      "backend/apps/ai_models/serializers.py",
+      "backend/apps/resources/views.py"
+    ],
+    "backend/apps/devices/__init__.py": [],
+    "backend/apps/devices/admin.py": [
+      "backend/apps/devices/models.py"
+    ],
+    "backend/apps/devices/apps.py": [],
+    "backend/apps/devices/management/__init__.py": [],
+    "backend/apps/devices/management/commands/__init__.py": [],
+    "backend/apps/devices/management/commands/seed_devices.py": [
+      "backend/apps/devices/models.py"
+    ],
+    "backend/apps/devices/management/commands/seed_operations_periodic_tasks.py": [],
+    "backend/apps/devices/migrations/__init__.py": [],
+    "backend/apps/devices/migrations/0001_initial.py": [],
+    "backend/apps/devices/models.py": [],
+    "backend/apps/devices/serializers.py": [
+      "backend/apps/devices/models.py"
+    ],
+    "backend/apps/devices/tasks.py": [
+      "backend/apps/devices/models.py"
+    ],
+    "backend/apps/devices/urls.py": [
+      "backend/apps/devices/views.py"
+    ],
+    "backend/apps/devices/views.py": [
+      "backend/apps/accounts/permissions.py",
+      "backend/apps/devices/models.py",
+      "backend/apps/devices/serializers.py",
+      "backend/apps/devices/tasks.py"
+    ],
+    "backend/apps/knowledge_base/__init__.py": [],
+    "backend/apps/knowledge_base/admin.py": [
+      "backend/apps/knowledge_base/models.py",
+      "backend/config/business_cache.py"
+    ],
+    "backend/apps/knowledge_base/apps.py": [],
+    "backend/apps/knowledge_base/migrations/__init__.py": [],
+    "backend/apps/knowledge_base/migrations/0001_initial.py": [],
+    "backend/apps/knowledge_base/migrations/0002_access_data.py": [],
+    "backend/apps/knowledge_base/models.py": [],
+    "backend/apps/knowledge_base/serializers.py": [
+      "backend/apps/knowledge_base/models.py"
+    ],
+    "backend/apps/knowledge_base/services.py": [
+      "backend/apps/knowledge_base/models.py",
+      "backend/apps/resources/services/feishu.py"
+    ],
+    "backend/apps/knowledge_base/tests/__init__.py": [],
+    "backend/apps/knowledge_base/tests/_helpers.py": [],
+    "backend/apps/knowledge_base/tests/test_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/knowledge_base/tests/test_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/knowledge_base/admin.py",
+      "backend/apps/knowledge_base/models.py"
+    ],
+    "backend/apps/knowledge_base/urls.py": [
+      "backend/apps/knowledge_base/views.py"
+    ],
+    "backend/apps/knowledge_base/views.py": [
+      "backend/apps/accounts/permissions.py",
+      "backend/apps/knowledge_base/models.py",
+      "backend/apps/knowledge_base/serializers.py",
+      "backend/apps/knowledge_base/services.py",
+      "backend/config/business_cache.py"
+    ],
+    "backend/apps/resources/__init__.py": [],
+    "backend/apps/resources/admin.py": [
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/resources/AGENTS.md": [],
+    "backend/apps/resources/apps.py": [],
+    "backend/apps/resources/migrations/__init__.py": [],
+    "backend/apps/resources/migrations/0001_initial.py": [],
+    "backend/apps/resources/migrations/0002_seed_access_data.py": [],
+    "backend/apps/resources/migrations/0003_voicetone_and_access_data.py": [],
+    "backend/apps/resources/migrations/0004_voicetone_remove_nickname_add_audio.py": [],
+    "backend/apps/resources/migrations/0005_voicetone_icon_is_visible.py": [],
+    "backend/apps/resources/migrations/0006_modelasset_and_access_data.py": [],
+    "backend/apps/resources/migrations/0007_update_admin_labels.py": [],
+    "backend/apps/resources/migrations/0008_controlcommand_and_access_data.py": [],
+    "backend/apps/resources/migrations/0009_aliyun_command_access_data.py": [],
+    "backend/apps/resources/migrations/0010_point_resources_and_points.py": [],
+    "backend/apps/resources/migrations/0011_navigationcommand_and_access_data.py": [],
+    "backend/apps/resources/migrations/0012_point_workflow_steps.py": [],
+    "backend/apps/resources/migrations/0013_remove_aliyun_command_menu.py": [],
+    "backend/apps/resources/migrations/0014_command_types_menu_tree.py": [],
+    "backend/apps/resources/migrations/0015_backend_management_flow_schema.py": [],
+    "backend/apps/resources/migrations/0016_backend_management_flow_access.py": [],
+    "backend/apps/resources/migrations/0017_taskcommandstep_delay_seconds.py": [],
+    "backend/apps/resources/migrations/0018_resource_cloud_url.py": [],
+    "backend/apps/resources/migrations/0019_resource_cloud_url_length.py": [],
+    "backend/apps/resources/migrations/0020_scrolling_text_and_access_data.py": [],
+    "backend/apps/resources/migrations/0021_taskcommandstep_image_text.py": [],
+    "backend/apps/resources/migrations/0022_control_command_value_type.py": [],
+    "backend/apps/resources/migrations/0023_control_command_value_type_ascii.py": [],
+    "backend/apps/resources/migrations/0024_taskcommandstep_inner_tasks.py": [],
+    "backend/apps/resources/migrations/0025_taskcommandstep_wait_for_inner_tasks.py": [],
+    "backend/apps/resources/migrations/0026_taskcommandstep_is_show.py": [],
+    "backend/apps/resources/migrations/0027_point_is_show.py": [],
+    "backend/apps/resources/migrations/0028_minio_config_and_resource_object_key.py": [],
+    "backend/apps/resources/migrations/0029_drop_minio_presigned_url_expires_seconds.py": [],
+    "backend/apps/resources/migrations/0030_clear_video_resource_polluted_cloud_url.py": [],
+    "backend/apps/resources/migrations/0031_taskcommand_is_uploaded.py": [],
+    "backend/apps/resources/migrations/0032_admin_log_sequence_and_minioconfig_label.py": [],
+    "backend/apps/resources/models.py": [
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/resources/point_admin.py": [],
+    "backend/apps/resources/point_models.py": [],
+    "backend/apps/resources/point_runtime.py": [
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/serializers.py"
+    ],
+    "backend/apps/resources/point_serializers.py": [
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/resources/point_views.py": [
+      "backend/apps/resources/point_models.py",
+      "backend/apps/resources/point_serializers.py",
+      "backend/apps/resources/views.py"
+    ],
+    "backend/apps/resources/serializers.py": [
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/resources/services/__init__.py": [],
+    "backend/apps/resources/services/aliyun_commands.py": [],
+    "backend/apps/resources/services/feishu.py": [],
+    "backend/apps/resources/services/minio_client.py": [],
+    "backend/apps/resources/tasks.py": [
+      "backend/apps/resources/services/feishu.py"
+    ],
+    "backend/apps/resources/tests/__init__.py": [],
+    "backend/apps/resources/tests/test_admin_control_command.py": [
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/resources/tests/test_admin_model_asset.py": [],
+    "backend/apps/resources/tests/test_aliyun_command_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_aliyun_command_api.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_backend_management_flow_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/services/feishu.py",
+      "backend/apps/resources/tasks.py"
+    ],
+    "backend/apps/resources/tests/test_business_metadata_cache_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/knowledge_base/models.py",
+      "backend/apps/resources/models.py",
+      "backend/config/business_cache.py"
+    ],
+    "backend/apps/resources/tests/test_control_command_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_model_asset_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_model_asset_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/resources/tests/test_point_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_point_list_shape.py": [
+      "backend/apps/resources/point_models.py"
+    ],
+    "backend/apps/resources/tests/test_resource_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/resources/tests/test_scrolling_text_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_scrolling_text_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/resources/tests/test_voice_tone_access_data.py": [
+      "backend/apps/accounts/models.py"
+    ],
+    "backend/apps/resources/tests/test_voice_tone_api.py": [
+      "backend/apps/accounts/models.py",
+      "backend/apps/resources/models.py"
+    ],
+    "backend/apps/resources/urls.py": [
+      "backend/apps/resources/point_views.py",
+      "backend/apps/resources/views.py"
+    ],
+    "backend/apps/resources/views.py": [
+      "backend/apps/accounts/permissions.py",
+      "backend/apps/resources/models.py",
+      "backend/apps/resources/serializers.py",
+      "backend/apps/resources/services/aliyun_commands.py",
+      "backend/apps/resources/services/minio_client.py",
+      "backend/apps/resources/tasks.py",
+      "backend/config/business_cache.py"
+    ],
+    "backend/CLAUDE.md": [],
+    "backend/config/__init__.py": [
+      "backend/config/celery.py"
+    ],
+    "backend/config/AGENTS.md": [],
+    "backend/config/asgi.py": [],
+    "backend/config/business_cache.py": [],
+    "backend/config/cache_admin.py": [
+      "backend/config/business_cache.py"
+    ],
+    "backend/config/celery.py": [
+      "backend/config/celery.py"
+    ],
+    "backend/config/exceptions.py": [],
+    "backend/config/operations_admin.py": [
+      "backend/apps/devices/tasks.py",
+      "backend/config/celery.py",
+      "backend/config/tasks.py"
+    ],
+    "backend/config/pagination.py": [],
+    "backend/config/settings/__init__.py": [],
+    "backend/config/settings/base.py": [],
+    "backend/config/settings/dev.py": [
+      "backend/config/settings/base.py"
+    ],
+    "backend/config/settings/prod.py": [
+      "backend/config/settings/base.py"
+    ],
+    "backend/config/tasks.py": [
+      "backend/config/celery.py"
+    ],
+    "backend/config/tests/__init__.py": [],
+    "backend/config/tests/test_business_cache.py": [
+      "backend/config/business_cache.py"
+    ],
+    "backend/config/tests/test_cache_admin.py": [
+      "backend/config/business_cache.py"
+    ],
+    "backend/config/tests/test_cache_settings.py": [],
+    "backend/config/tests/test_operations_admin.py": [],
+    "backend/config/urls.py": [
+      "backend/config/cache_admin.py",
+      "backend/config/operations_admin.py"
+    ],
+    "backend/config/wsgi.py": [],
+    "backend/Dockerfile": [],
+    "backend/manage.py": [],
+    "backend/requirements.txt": [],
+    "backend/templates/admin/cache_management.html": [],
+    "backend/templates/admin/operations_dashboard.html": [],
+    "CLAUDE.md": [],
+    "docker-compose.yaml": [],
+    "Makefile": [],
+    "README.md": [],
+    "web/AGENTS.md": [],
+    "web/CLAUDE.md": [],
+    "web/Dockerfile": [],
+    "web/index.html": [],
+    "web/package.json": [],
+    "web/postcss.config.js": [],
+    "web/scripts/test-command-export-format.mjs": [],
+    "web/scripts/test-command-export-management-state.mjs": [],
+    "web/scripts/test-command-workspace-card-layout.mjs": [],
+    "web/scripts/test-command-workspace-pagination.mjs": [],
+    "web/scripts/test-task-command-review-state.mjs": [],
+    "web/scripts/test-task-step-form-list-static.mjs": [],
+    "web/src/api/AGENTS.md": [],
+    "web/src/api/client.ts": [
+      "web/src/store/auth.ts"
+    ],
+    "web/src/api/modules/auth.ts": [
+      "web/src/api/client.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/api/modules/chat.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/commands.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/devices.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/knowledge-base.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/llm-providers.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/models.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/point-management.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/resources.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/scrolling-texts.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/api/modules/voice-tones.ts": [
+      "web/src/api/client.ts"
+    ],
+    "web/src/components/brand-mark.tsx": [],
+    "web/src/components/chat-markdown.tsx": [],
+    "web/src/layouts/dashboard-layout.tsx": [
+      "web/src/api/modules/auth.ts",
+      "web/src/components/brand-mark.tsx",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/main.tsx": [
+      "web/src/router/index.tsx",
+      "web/src/styles/index.css"
+    ],
+    "web/src/router/index.tsx": [
+      "web/src/api/modules/auth.ts",
+      "web/src/layouts/dashboard-layout.tsx",
+      "web/src/store/auth.ts",
+      "web/src/views/account-applications/index.tsx",
+      "web/src/views/asr-management.ts",
+      "web/src/views/chat-room.ts",
+      "web/src/views/command-management.ts",
+      "web/src/views/device-management/index.tsx",
+      "web/src/views/knowledge-base/index.tsx",
+      "web/src/views/llm-management.ts",
+      "web/src/views/login/index.tsx",
+      "web/src/views/model-management.ts",
+      "web/src/views/resource-management.ts",
+      "web/src/views/scrolling-text-management.ts",
+      "web/src/views/tts-management.ts",
+      "web/src/views/voice-tone-management.ts"
+    ],
+    "web/src/store/auth.ts": [],
+    "web/src/styles/index.css": [],
+    "web/src/views/account-applications/index.tsx": [
+      "web/src/api/modules/auth.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/AGENTS.md": [],
+    "web/src/views/asr-management.ts": [],
+    "web/src/views/asr-management/index.tsx": [],
+    "web/src/views/chat-room.ts": [],
+    "web/src/views/chat-room/index.tsx": [
+      "web/src/api/modules/chat.ts",
+      "web/src/api/modules/llm-providers.ts",
+      "web/src/components/chat-markdown.tsx",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/command-management.ts": [],
+    "web/src/views/command-management/AGENTS.md": [],
+    "web/src/views/command-management/command-export-format.ts": [
+      "web/src/api/modules/commands.ts"
+    ],
+    "web/src/views/command-management/command-export-state.ts": [],
+    "web/src/views/command-management/export.tsx": [
+      "web/src/api/modules/commands.ts",
+      "web/src/store/auth.ts",
+      "web/src/views/command-management/command-export-format.ts",
+      "web/src/views/command-management/command-export-state.ts"
+    ],
+    "web/src/views/command-management/groups.tsx": [
+      "web/src/api/modules/commands.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/command-management/index.tsx": [
+      "web/src/api/modules/commands.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/command-management/points.tsx": [
+      "web/src/api/modules/point-management.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/command-management/task-step-form-list.tsx": [
+      "web/src/api/modules/commands.ts"
+    ],
+    "web/src/views/command-management/tasks.tsx": [
+      "web/src/api/modules/commands.ts",
+      "web/src/api/modules/point-management.ts",
+      "web/src/api/modules/resources.ts",
+      "web/src/store/auth.ts",
+      "web/src/views/command-management/task-step-form-list.tsx"
+    ],
+    "web/src/views/command-management/workspace.tsx": [
+      "web/src/api/modules/commands.ts",
+      "web/src/api/modules/point-management.ts",
+      "web/src/api/modules/resources.ts",
+      "web/src/store/auth.ts",
+      "web/src/views/command-management/task-step-form-list.tsx"
+    ],
+    "web/src/views/device-management/index.tsx": [
+      "web/src/api/modules/devices.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/knowledge-base/index.tsx": [
+      "web/src/api/modules/knowledge-base.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/llm-management.ts": [],
+    "web/src/views/llm-management/index.tsx": [
+      "web/src/api/modules/llm-providers.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/login/index.tsx": [
+      "web/src/api/modules/auth.ts",
+      "web/src/components/brand-mark.tsx",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/model-management.ts": [],
+    "web/src/views/model-management/index.tsx": [
+      "web/src/api/modules/models.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/resource-management.ts": [],
+    "web/src/views/resource-management/index.tsx": [
+      "web/src/api/modules/resources.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/scrolling-text-management.ts": [],
+    "web/src/views/scrolling-text-management/index.tsx": [
+      "web/src/api/modules/scrolling-texts.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/views/tts-management.ts": [],
+    "web/src/views/tts-management/index.tsx": [],
+    "web/src/views/voice-tone-management.ts": [],
+    "web/src/views/voice-tone-management/index.tsx": [
+      "web/src/api/modules/voice-tones.ts",
+      "web/src/store/auth.ts"
+    ],
+    "web/src/vite-env.d.ts": [],
+    "web/tailwind.config.ts": [],
+    "web/tsconfig.app.json": [],
+    "web/tsconfig.json": [],
+    "web/tsconfig.node.json": [],
+    "web/vite.config.ts": []
+  }
+}
