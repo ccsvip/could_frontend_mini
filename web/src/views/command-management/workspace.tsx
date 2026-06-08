@@ -81,6 +81,9 @@ type ImportMissingAsset = {
 };
 
 type CommandGroupTypeFilter = CommandGroupRecord['groupType'] | 'all';
+type CommandSearchResultEntry =
+  | { type: 'control'; item: ControlCommandRecord }
+  | { type: 'task'; item: TaskCommandRecord };
 
 const groupTypeLabels: Record<CommandGroupRecord['groupType'], string> = {
   control: '控制指令',
@@ -281,6 +284,16 @@ export const CommandWorkspacePage = () => {
     [filteredGroups, selectedGroupId],
   );
 
+  const commandSearchScope: CommandGroupTypeFilter = routePreferredType ?? groupTypeFilter;
+  const commandSearchKeyword = commandKeyword.trim();
+  const isGlobalCommandSearch = commandSearchKeyword.length > 0;
+  const commandSearchScopeLabel = commandSearchScope === 'all' ? '全部指令' : groupTypeLabels[commandSearchScope];
+  const commandSearchScopeTagColor = commandSearchScope === 'all' ? 'blue' : groupTypeColors[commandSearchScope];
+  const commandPanelTitle = isGlobalCommandSearch ? '全局搜索结果' : selectedGroup?.name || '指令列表';
+  const commandPanelDescription = isGlobalCommandSearch
+    ? `范围：${commandSearchScopeLabel}；共 ${commandTotal} 条匹配结果`
+    : `类型：${selectedGroup ? groupTypeLabels[selectedGroup.groupType] : '-'}；每个指令基础参数：名称、指令`;
+
   const paginatedControlCommands = controlCommands;
   const paginatedTaskCommands = taskCommands;
 
@@ -306,18 +319,57 @@ export const CommandWorkspacePage = () => {
     group: CommandGroupRecord | null,
     options: { page?: number; keyword?: string } = {},
   ) => {
-    if (!group) {
+    const page = options.page ?? 1;
+    const keyword = options.keyword?.trim() || undefined;
+    const isGlobalSearch = Boolean(keyword);
+
+    if (!group && !isGlobalSearch) {
       setControlCommands([]);
       setTaskCommands([]);
       setCommandTotal(0);
       return;
     }
 
-    const page = options.page ?? 1;
-    const keyword = options.keyword?.trim() || undefined;
-
     setCommandsLoading(true);
     try {
+      if (isGlobalSearch) {
+        const shouldFetchControlCommands = commandSearchScope === 'all' || commandSearchScope === 'control';
+        const shouldFetchTaskCommands = commandSearchScope === 'all' || commandSearchScope === 'task';
+        const [allControlCommands, allTaskCommands] = await Promise.all([
+          shouldFetchControlCommands
+            ? collectPages<ControlCommandRecord>((nextPage) => fetchControlCommands({ page: nextPage, pageSize: LOOKUP_PAGE_SIZE, keyword, isActive: 'all' }))
+            : Promise.resolve([] as ControlCommandRecord[]),
+          shouldFetchTaskCommands
+            ? collectPages<TaskCommandRecord>((nextPage) => fetchTaskCommands({ page: nextPage, pageSize: LOOKUP_PAGE_SIZE, keyword, isActive: 'all' }))
+            : Promise.resolve([] as TaskCommandRecord[]),
+        ]);
+        const allSearchResults: CommandSearchResultEntry[] = [
+          ...allControlCommands.map((item) => ({ type: 'control' as const, item })),
+          ...allTaskCommands.map((item) => ({ type: 'task' as const, item })),
+        ];
+        const startIndex = (page - 1) * COMMAND_CARD_PAGE_SIZE;
+        const pageSearchResults = allSearchResults.slice(startIndex, startIndex + COMMAND_CARD_PAGE_SIZE);
+        setControlCommands(
+          pageSearchResults
+            .filter((entry): entry is Extract<CommandSearchResultEntry, { type: 'control' }> => entry.type === 'control')
+            .map((entry) => entry.item),
+        );
+        setTaskCommands(
+          pageSearchResults
+            .filter((entry): entry is Extract<CommandSearchResultEntry, { type: 'task' }> => entry.type === 'task')
+            .map((entry) => entry.item),
+        );
+        setCommandTotal(allSearchResults.length);
+        return;
+      }
+
+      if (!group) {
+        setControlCommands([]);
+        setTaskCommands([]);
+        setCommandTotal(0);
+        return;
+      }
+
       if (group.groupType === 'control') {
         const response = await fetchControlCommands({ page, pageSize: COMMAND_CARD_PAGE_SIZE, keyword, groupId: group.id, isActive: 'all' });
         setControlCommands(response.results);
@@ -336,7 +388,7 @@ export const CommandWorkspacePage = () => {
     } finally {
       setCommandsLoading(false);
     }
-  }, []);
+  }, [commandSearchScope]);
 
   const loadTaskLookups = useCallback(async (options: { force?: boolean } = {}) => {
     setLookupLoading(true);
@@ -391,6 +443,7 @@ export const CommandWorkspacePage = () => {
 
   const refreshCurrentGroup = () => {
     void loadGroups(selectedGroup?.id);
+    void loadCommands(selectedGroup, { page: commandPage, keyword: commandKeyword });
   };
 
   const openCreateGroup = () => {
@@ -934,13 +987,29 @@ export const CommandWorkspacePage = () => {
 
   const canCreateCurrentCommand = selectedGroup?.groupType === 'control' ? canCreateControl : canCreateTask;
 
-  const renderControlCommandCards = () => {
+  const renderCommandPagination = () => (
+    commandTotal > COMMAND_CARD_PAGE_SIZE ? (
+      <div className="flex justify-end pt-1">
+        <Pagination
+          current={commandPage}
+          pageSize={COMMAND_CARD_PAGE_SIZE}
+          total={commandTotal}
+          showSizeChanger={false}
+          onChange={setCommandPage}
+        />
+      </div>
+    ) : null
+  );
+
+  const renderControlCommandCards = (options: { showEmpty?: boolean; showPagination?: boolean } = {}) => {
+    const { showEmpty = true, showPagination = true } = options;
+
     if (commandsLoading) {
       return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="正在加载控制指令" />;
     }
 
     if (controlCommands.length === 0) {
-      return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无控制指令" />;
+      return showEmpty ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无控制指令" /> : null;
     }
 
     return (
@@ -954,6 +1023,7 @@ export const CommandWorkspacePage = () => {
                 {item.name}
               </Typography.Title>
               <Tag color="blue">{item.command}</Tag>
+              {isGlobalCommandSearch ? <Tag color="default">所属：{item.groupName || '-'}</Tag> : null}
               <Tag color={item.isActive ? 'green' : 'default'}>{item.isActive ? '启用' : '停用'}</Tag>
             </div>
           </div>
@@ -987,28 +1057,20 @@ export const CommandWorkspacePage = () => {
         </div>
       </article>
         ))}
-        {commandTotal > COMMAND_CARD_PAGE_SIZE ? (
-          <div className="flex justify-end pt-1">
-            <Pagination
-              current={commandPage}
-              pageSize={COMMAND_CARD_PAGE_SIZE}
-              total={commandTotal}
-              showSizeChanger={false}
-              onChange={setCommandPage}
-            />
-          </div>
-        ) : null}
+        {showPagination ? renderCommandPagination() : null}
       </>
     );
   };
 
-  const renderTaskCommandCards = () => {
+  const renderTaskCommandCards = (options: { showEmpty?: boolean; showPagination?: boolean } = {}) => {
+    const { showEmpty = true, showPagination = true } = options;
+
     if (commandsLoading) {
       return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="正在加载任务指令" />;
     }
 
     if (taskCommands.length === 0) {
-      return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无任务指令" />;
+      return showEmpty ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无任务指令" /> : null;
     }
 
     return (
@@ -1022,6 +1084,7 @@ export const CommandWorkspacePage = () => {
                 {item.name}
               </Typography.Title>
               <Tag color="blue">{item.command}</Tag>
+              {isGlobalCommandSearch ? <Tag color="default">所属：{item.groupName || '-'}</Tag> : null}
               <Tag color={item.isActive ? 'green' : 'default'}>{item.isActive ? '启用' : '停用'}</Tag>
               <Tag color={item.isUploaded ? 'green' : 'gold'}>{item.isUploaded ? '已生效' : '待生效'}</Tag>
             </div>
@@ -1065,17 +1128,35 @@ export const CommandWorkspacePage = () => {
         </div>
       </article>
         ))}
-        {commandTotal > COMMAND_CARD_PAGE_SIZE ? (
-          <div className="flex justify-end pt-1">
-            <Pagination
-              current={commandPage}
-              pageSize={COMMAND_CARD_PAGE_SIZE}
-              total={commandTotal}
-              showSizeChanger={false}
-              onChange={setCommandPage}
-            />
+        {showPagination ? renderCommandPagination() : null}
+      </>
+    );
+  };
+
+  const renderGlobalCommandCards = () => {
+    if (commandsLoading) {
+      return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="正在加载搜索结果" />;
+    }
+
+    if (controlCommands.length === 0 && taskCommands.length === 0) {
+      return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无匹配指令" />;
+    }
+
+    return (
+      <>
+        {controlCommands.length > 0 ? (
+          <div className="space-y-3">
+            {commandSearchScope === 'all' ? <Typography.Text strong className="!text-slate-700">控制指令</Typography.Text> : null}
+            {renderControlCommandCards({ showEmpty: false, showPagination: false })}
           </div>
         ) : null}
+        {taskCommands.length > 0 ? (
+          <div className="space-y-3">
+            {commandSearchScope === 'all' ? <Typography.Text strong className="!text-slate-700">任务指令</Typography.Text> : null}
+            {renderTaskCommandCards({ showEmpty: false, showPagination: false })}
+          </div>
+        ) : null}
+        {renderCommandPagination()}
       </>
     );
   };
@@ -1166,12 +1247,16 @@ export const CommandWorkspacePage = () => {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Typography.Title level={4} className="!mb-0 !text-[17px] !text-slate-900">
-                  {selectedGroup?.name || '指令列表'}
+                  {commandPanelTitle}
                 </Typography.Title>
-                {selectedGroup ? <Tag color={groupTypeColors[selectedGroup.groupType]}>{groupTypeLabels[selectedGroup.groupType]}</Tag> : null}
+                {isGlobalCommandSearch ? (
+                  <Tag color={commandSearchScopeTagColor}>{commandSearchScopeLabel}</Tag>
+                ) : selectedGroup ? (
+                  <Tag color={groupTypeColors[selectedGroup.groupType]}>{groupTypeLabels[selectedGroup.groupType]}</Tag>
+                ) : null}
               </div>
               <Typography.Text className="!text-xs !text-slate-500">
-                类型：{selectedGroup ? groupTypeLabels[selectedGroup.groupType] : '-'}；每个指令基础参数：名称、指令
+                {commandPanelDescription}
               </Typography.Text>
             </div>
             <Space wrap>
@@ -1211,7 +1296,9 @@ export const CommandWorkspacePage = () => {
           </div>
 
           <div className="space-y-4 p-5">
-            {!selectedGroup ? (
+            {isGlobalCommandSearch ? (
+              renderGlobalCommandCards()
+            ) : !selectedGroup ? (
               <Empty description="请先新增指令管理分组" />
             ) : selectedGroup.groupType === 'control' ? (
               renderControlCommandCards()
