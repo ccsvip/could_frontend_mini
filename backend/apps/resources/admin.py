@@ -61,10 +61,10 @@ class TaskCommandAdmin(admin.ModelAdmin):
 
 @admin.register(Point)
 class PointAdmin(admin.ModelAdmin):
-    list_display = ('name', 'command', 'is_active', 'is_show', 'updated_at')
-    list_editable = ('is_show',)
+    list_display = ('name', 'command', 'is_charging_pile', 'is_active', 'is_show', 'updated_at')
+    list_editable = ('is_charging_pile', 'is_show')
     search_fields = ('name', 'command')
-    list_filter = ('is_active', 'is_show', 'updated_at')
+    list_filter = ('is_charging_pile', 'is_active', 'is_show', 'updated_at')
     readonly_fields = ('created_at', 'updated_at')
     list_per_page = 20
 

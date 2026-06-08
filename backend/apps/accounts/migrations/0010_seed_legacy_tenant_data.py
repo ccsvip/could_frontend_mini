@@ -27,6 +27,10 @@ def _ensure_legacy_company(Company):
     return company
 
 
+def _model_has_field(model, field_name):
+    return any(field.name == field_name for field in model._meta.get_fields())
+
+
 def forwards(apps, schema_editor):
     Company = apps.get_model('accounts', 'Company')
     UserProfile = apps.get_model('accounts', 'UserProfile')
@@ -53,6 +57,8 @@ def forwards(apps, schema_editor):
         try:
             Model = apps.get_model(app_label, model_name)
         except LookupError:
+            continue
+        if not _model_has_field(Model, 'company'):
             continue
         Model.objects.filter(company__isnull=True).update(company=legacy_company)
 

@@ -5,9 +5,10 @@ import {
   EnvironmentOutlined,
   FilterOutlined,
   PlusOutlined,
+  QuestionCircleOutlined,
   ReloadOutlined,
 } from '@ant-design/icons';
-import { Button, Card, Empty, Form, Input, Modal, Popconfirm, Select, Space, Switch, Table, Tag, Typography } from 'antd';
+import { Button, Card, Empty, Form, Input, Modal, Popconfirm, Select, Space, Switch, Table, Tag, Tooltip, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -47,6 +48,7 @@ export const PointManagementPage = () => {
   const [formVisible, setFormVisible] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<PointFormValues>();
+  const isChargingPile = Form.useWatch('isChargingPile', form) ?? false;
 
   const query = useMemo<PointListQuery>(
     () => ({ page, keyword, isActive, includeHidden: true }),
@@ -73,7 +75,7 @@ export const PointManagementPage = () => {
   const openCreateModal = () => {
     setEditingItem(null);
     form.resetFields();
-    form.setFieldsValue({ isActive: true, isShow: true } as Partial<PointFormValues>);
+    form.setFieldsValue({ isActive: true, isShow: true, isChargingPile: false } as Partial<PointFormValues>);
     setFormVisible(true);
   };
 
@@ -82,8 +84,9 @@ export const PointManagementPage = () => {
     form.setFieldsValue({
       name: item.name,
       command: item.command,
-      isActive: item.isActive,
-      isShow: item.isShow,
+      isActive: item.isChargingPile ? true : item.isActive,
+      isShow: item.isChargingPile ? true : item.isShow,
+      isChargingPile: item.isChargingPile,
     });
     setFormVisible(true);
   };
@@ -106,6 +109,12 @@ export const PointManagementPage = () => {
     setPage(1);
   };
 
+  const handleChargingPileChange = (checked: boolean) => {
+    if (checked) {
+      form.setFieldsValue({ isActive: true, isShow: true });
+    }
+  };
+
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
@@ -113,8 +122,9 @@ export const PointManagementPage = () => {
       const payload: PointPayload = {
         name: values.name.trim(),
         command: values.command.trim(),
-        isActive: values.isActive,
-        isShow: values.isShow,
+        isActive: values.isChargingPile ? true : values.isActive,
+        isShow: values.isChargingPile ? true : values.isShow,
+        isChargingPile: values.isChargingPile,
       };
 
       if (editingItem) {
@@ -160,6 +170,7 @@ export const PointManagementPage = () => {
   const columns: ColumnsType<PointRecord> = [
     { title: '点位名称', dataIndex: 'name', key: 'name', width: 220 },
     { title: '点位命令', dataIndex: 'command', key: 'command', width: 220, render: (value: string) => <Typography.Text copyable>{value}</Typography.Text> },
+    { title: '充电桩', dataIndex: 'isChargingPile', key: 'isChargingPile', width: 100, render: (value: boolean) => <Tag color={value ? 'blue' : 'default'}>{value ? '是' : '否'}</Tag> },
     { title: '状态', dataIndex: 'isActive', key: 'isActive', width: 90, render: (value: boolean) => <Tag color={value ? 'green' : 'default'}>{value ? '启用' : '停用'}</Tag> },
     {
       title: '是否显示到前端',
@@ -171,7 +182,7 @@ export const PointManagementPage = () => {
           checked={value}
           checkedChildren="显示"
           unCheckedChildren="隐藏"
-          disabled={!canUpdate}
+          disabled={!canUpdate || item.isChargingPile}
           onChange={(next) => void handleToggleShow(item, next)}
         />
       ),
@@ -224,7 +235,7 @@ export const PointManagementPage = () => {
           loading={loading}
           columns={columns}
           dataSource={items}
-          scroll={{ x: 860 }}
+          scroll={{ x: 960 }}
           pagination={{ current: page, pageSize, total, showSizeChanger: false, onChange: (nextPage) => setPage(nextPage) }}
           locale={{ emptyText: <Empty description="暂无点位数据" /> }}
         />
@@ -234,8 +245,22 @@ export const PointManagementPage = () => {
         <Form<PointFormValues> form={form} layout="vertical">
           <Form.Item label="点位名称" name="name" rules={[{ required: true, message: '请输入点位名称' }]}><Input /></Form.Item>
           <Form.Item label="点位命令" name="command" rules={[{ required: true, message: '请输入点位命令' }]}><Input /></Form.Item>
-          <Form.Item label="是否启用" name="isActive" valuePropName="checked"><Switch checkedChildren="启用" unCheckedChildren="停用" /></Form.Item>
-          <Form.Item label="是否显示到前端" name="isShow" valuePropName="checked"><Switch checkedChildren="显示" unCheckedChildren="隐藏" /></Form.Item>
+          <Form.Item
+            label={(
+              <Space size={4}>
+                <span>充电桩</span>
+                <Tooltip title="充电桩需要强制启用和显示到前端。">
+                  <QuestionCircleOutlined className="text-slate-400" />
+                </Tooltip>
+              </Space>
+            )}
+            name="isChargingPile"
+            valuePropName="checked"
+          >
+            <Switch checkedChildren="是" unCheckedChildren="否" onChange={handleChargingPileChange} />
+          </Form.Item>
+          <Form.Item label="是否启用" name="isActive" valuePropName="checked"><Switch checkedChildren="启用" unCheckedChildren="停用" disabled={isChargingPile} /></Form.Item>
+          <Form.Item label="是否显示到前端" name="isShow" valuePropName="checked"><Switch checkedChildren="显示" unCheckedChildren="隐藏" disabled={isChargingPile} /></Form.Item>
         </Form>
       </Modal>
     </Space>

@@ -43,6 +43,15 @@ class PointListShapeTests(APITestCase):
         self.assertIsNone(response.data['previous'])
         self.assertEqual(len(response.data['results']), 2)
 
+    def test_all_true_results_include_charging_pile_boolean(self):
+        response = self.client.get('/api/v1/commands/points/?all=true')
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response.data['results'])
+        for row in response.data['results']:
+            self.assertIn('isChargingPile', row)
+            self.assertIsInstance(row['isChargingPile'], bool)
+
     def test_list_with_all_true_aliases_yes_and_1_share_wrapper(self):
         for truthy in ('1', 'yes', 'TRUE'):
             with self.subTest(truthy=truthy):

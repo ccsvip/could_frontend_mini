@@ -6,6 +6,7 @@ export type PointRecord = {
   command: string;
   isActive: boolean;
   isShow: boolean;
+  isChargingPile: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -31,6 +32,7 @@ export type PointPayload = {
   command: string;
   isActive: boolean;
   isShow?: boolean;
+  isChargingPile?: boolean;
 };
 
 const buildActiveParam = (value?: 'all' | 'active' | 'inactive') => {
