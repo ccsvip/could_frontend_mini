@@ -15,6 +15,7 @@ import {
   message,
   Modal,
   Pagination,
+  Segmented,
   Select,
   Space,
   Switch,
@@ -79,10 +80,18 @@ type ImportMissingAsset = {
   action: 'skip-step' | 'skip-command';
 };
 
+type CommandGroupTypeFilter = CommandGroupRecord['groupType'] | 'all';
+
 const groupTypeLabels: Record<CommandGroupRecord['groupType'], string> = {
   control: '控制指令',
   task: '任务指令',
 };
+
+const groupTypeFilterOptions: Array<{ label: string; value: CommandGroupTypeFilter }> = [
+  { label: '全部', value: 'all' },
+  { label: '控制指令', value: 'control' },
+  { label: '任务指令', value: 'task' },
+];
 
 const groupTypeColors: Record<CommandGroupRecord['groupType'], string> = {
   control: 'green',
@@ -222,6 +231,7 @@ export const CommandWorkspacePage = () => {
 
   const [groups, setGroups] = useState<CommandGroupRecord[]>([]);
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
+  const [groupTypeFilter, setGroupTypeFilter] = useState<CommandGroupTypeFilter>('all');
   const [groupKeyword, setGroupKeyword] = useState('');
   const [groupsLoading, setGroupsLoading] = useState(false);
 
@@ -257,16 +267,19 @@ export const CommandWorkspacePage = () => {
     return null;
   }, [location.pathname]);
 
-  const selectedGroup = useMemo(
-    () => groups.find((item) => item.id === selectedGroupId) ?? groups[0] ?? null,
-    [groups, selectedGroupId],
-  );
-
   const filteredGroups = useMemo(() => {
     const keyword = groupKeyword.trim().toLowerCase();
-    if (!keyword) return groups;
-    return groups.filter((item) => item.name.toLowerCase().includes(keyword));
-  }, [groupKeyword, groups]);
+    return groups.filter((item) => {
+      const matchesType = groupTypeFilter === 'all' || item.groupType === groupTypeFilter;
+      const matchesKeyword = !keyword || item.name.toLowerCase().includes(keyword);
+      return matchesType && matchesKeyword;
+    });
+  }, [groupKeyword, groupTypeFilter, groups]);
+
+  const selectedGroup = useMemo(
+    () => filteredGroups.find((item) => item.id === selectedGroupId) ?? filteredGroups[0] ?? null,
+    [filteredGroups, selectedGroupId],
+  );
 
   const paginatedControlCommands = controlCommands;
   const paginatedTaskCommands = taskCommands;
@@ -348,6 +361,22 @@ export const CommandWorkspacePage = () => {
   useEffect(() => {
     void loadGroups();
   }, [loadGroups]);
+
+  useEffect(() => {
+    if (routePreferredType) {
+      setGroupTypeFilter(routePreferredType);
+      return;
+    }
+
+    setGroupTypeFilter('all');
+  }, [routePreferredType]);
+
+  useEffect(() => {
+    if (filteredGroups.some((item) => item.id === selectedGroupId)) return;
+    setSelectedGroupId(filteredGroups[0]?.id ?? null);
+    setCommandKeyword('');
+    setCommandPage(1);
+  }, [filteredGroups, selectedGroupId]);
 
   useEffect(() => {
     void loadCommands(selectedGroup, { page: commandPage, keyword: commandKeyword });
@@ -1053,7 +1082,7 @@ export const CommandWorkspacePage = () => {
 
   return (
     <div className="-m-2 rounded-xl bg-[#f4f6fb] p-2 lg:-m-4 lg:p-4">
-      <div className="grid min-h-[calc(100vh-210px)] grid-cols-1 gap-4 xl:grid-cols-[272px_minmax(0,1fr)]">
+      <div className="grid min-h-[calc(100vh-210px)] grid-cols-1 gap-4 xl:grid-cols-[24%_minmax(0,1fr)]">
         <aside className="rounded-xl border border-slate-200/70 bg-white shadow-card">
           <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-4">
             <div>
@@ -1064,6 +1093,17 @@ export const CommandWorkspacePage = () => {
           </div>
 
           <div className="space-y-3 p-4">
+            <Segmented<CommandGroupTypeFilter>
+              block
+              options={groupTypeFilterOptions}
+              value={groupTypeFilter}
+              onChange={(value) => {
+                setGroupTypeFilter(value);
+                setGroupKeyword('');
+                setCommandKeyword('');
+                setCommandPage(1);
+              }}
+            />
             <Input.Search allowClear placeholder="搜索分组" value={groupKeyword} onChange={(event) => setGroupKeyword(event.target.value)} />
             {filteredGroups.length === 0 ? (
               <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={groupsLoading ? '正在加载' : '暂无指令管理'} />
